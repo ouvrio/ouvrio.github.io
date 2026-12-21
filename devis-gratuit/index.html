@@ -156,4 +156,9 @@ rec.start();b.classList.add('on');b.textContent='■ Terminer';M.textContent='Je
 render();
 </script>
 <script src="../pro/doc.js"></script><script src="pro.js"></script>
-</body></html>
+<script id="ovev">(function(){function ev(n){try{if(window.goatcounter&&window.goatcounter.count){var q=new URLSearchParams(location.search);window.goatcounter.count({path:'evt-'+n+(q.get('ref')?'-'+q.get('ref'):''),title:n,event:true})}}catch(e){}}
+var once={};function o(n){if(!once[n]){once[n]=1;ev(n)}}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button');if(!t)return;var id=t.id||'',h=t.getAttribute('href')||'';
+if(id==='pdf')ev('pdf');else if(id==='mic')o('dictee');else if(/^sh/.test(id))ev('partage-'+id.slice(2));else if(/\/pro\/|polar\.sh/.test(h))ev('clic-pro')},true);
+window.addEventListener('beforeprint',function(){o('impression')});
+var f=document.getElementById('f');if(f)f.addEventListener('input',function(){o('edition')},{once:true});})();</script></body></html>
