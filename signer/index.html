@@ -28,12 +28,12 @@ canvas{width:100%;height:160px;border:1px solid #ccc;border-radius:8px;backgroun
 <div class="card no-print" id="done" hidden></div>
 <p class="muted no-print" style="text-align:center">Lien de signature créé avec <a href="https://ouvrio.github.io/devis-gratuit/?ref=signer" style="color:#151515">Ouvrio</a>, l'outil de devis des artisans.</p>
 </div>
-<script src="../pro/doc.js"></script>
+<script src="../pro/doc.js"></script><script src="../devis-gratuit/pdf.js"></script>
 <script>
 const P=document.getElementById('paper'),e=OV.esc,eur=OV.eur;let X=null;
 function draw(){const d=X.d,T=OV.totals(d);
 P.innerHTML=`<div class="hd"><div><b style="font-size:14px">${e(d.e_nom)||'Entreprise'}</b><br>${e(d.e_metier)}<br>${e(d.e_adr)}<br>SIRET : ${e(d.e_siret)||'non renseigné'}<br>${e(d.e_contact)}</div><div><b>Client</b><br>${e(d.c_nom)}<br>${e(d.c_adr)}<br>${e(d.c_contact)}</div></div>
-<h3>Devis n° ${e(d.num)}</h3><div>Date : ${e(X.date)} · Validité : ${e(d.valid)}${d.debut?` · Début prévu : ${e(d.debut)}`:''}</div><div>Objet : ${e(d.objet)}</div>
+<h3>Devis n° ${e(d.num)}${X.demo?' (démonstration)':''}</h3><div>Date : ${e(X.date)} · Validité : ${e(d.valid)}${d.debut?` · Début prévu : ${e(d.debut)}`:''}</div><div>Objet : ${e(d.objet)}</div>
 <table><thead><tr><th>Désignation</th><th class="n">Qté</th><th>Unité</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>${(d.lines||[]).map(l=>`<tr><td>${e(l.l)||'&nbsp;'}</td><td class="n">${(+l.q||0).toLocaleString('fr-FR')}</td><td>${e(l.u)}</td><td class="n">${eur(l.p)}</td><td class="n">${eur((+l.q||0)*(+l.p||0))}</td></tr>`).join('')}</tbody></table>
 <table class="tot" style="width:60%;margin-left:auto"><tr><td>Total HT</td><td class="n">${eur(T.ht)}</td></tr><tr><td>${d.e_franchise?'TVA non applicable, art. 293 B du CGI':'TVA '+(T.t*100).toLocaleString('fr-FR')+' %'}</td><td class="n">${eur(T.tva)}</td></tr><tr><td>Total TTC</td><td class="n">${eur(T.ttc)}</td></tr></table>
 ${T.ac?`<div>Acompte à la signature : <b>${eur(T.ac)}</b> (${+d.acompte*100} %). Solde à la réception des travaux.</div>`:''}
@@ -41,15 +41,20 @@ ${T.ac?`<div>Acompte à la signature : <b>${eur(T.ac)}</b> (${+d.acompte*100} %)
 <div class="sig"><div><b>L'entreprise</b></div><div><b>Le client</b> : date, signature et mention « Bon pour accord »${X.s?`<img src="${X.s.img}" alt="signature"><span>Bon pour accord, ${e(X.s.nom)}<br>Signé électroniquement le ${e(X.s.at)}</span>`:''}</div></div>`;
 document.title=(X.s?'Devis signé ':'Devis ')+d.num+' - '+(d.c_nom||'client')}
 function payBlock(){const T=OV.totals(X.d);if(!T.ac)return'';return`<h3 style="margin:16px 0 6px">Acompte à verser : ${eur(T.ac)}</h3>${X.iban?`<p>Par virement à ${e(X.d.e_nom)} :</p><p class="iban">IBAN ${e(X.iban)}${X.bic?'<br>BIC '+e(X.bic):''}</p><p class="muted">Référence à indiquer : Devis ${e(X.d.num)}</p><p class="muted">Si ce devis a été conclu à votre domicile ou à distance, vous disposez de 14 jours pour vous rétracter et l'acompte ne peut être versé qu'à partir du 8e jour suivant la signature (sauf travaux urgents demandés par vous).</p>`:`<p class="muted">L'entreprise vous indiquera comment verser l'acompte.</p>`}`}
-function doneView(){const d=X.d,c=String(d.e_contact||''),mail=(c.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[''])[0],tel=c.replace(/[^\d+]/g,'').replace(/^0(\d{9})$/,'33$1').replace(/^\+/,'');
+function demoDone(){const D=document.getElementById('done');D.hidden=false;const r=String(X.ref||'direct').replace(/[^\w-]/g,'').slice(0,40)+'-demo';
+D.innerHTML=`<p class="ok">✓ Devis signé le ${e(X.s.at)}</p><p>C'est tout ce que votre client aura à faire. Avec un vrai devis, il voit ensuite l'acompte à verser et votre RIB, puis vous renvoie le devis signé par WhatsApp ou par email.</p><p><b>Ouvrio Pro : votre logo, la signature en ligne, la facture en 1 clic.</b><br>1 € le 1er mois jusqu’au 31/12, puis 19 € TTC par mois, sans engagement.</p><a class="btn" id="dpro" href="../pro/?ref=${r}">Voir Ouvrio Pro</a><a class="btn gh" href="../devis-gratuit/">Revenir à mon devis</a>`;
+document.getElementById('dpro').onclick=()=>{try{goatcounter.count({path:'evt-clic-pro-'+r,title:'clic-pro',event:true})}catch(_){}};
+try{goatcounter.count({path:'evt-demo-signee-'+r,title:'demo-signee',event:true})}catch(_){}}
+function doneView(){if(X.demo)return demoDone();const d=X.d,c=String(d.e_contact||''),mail=(c.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[''])[0],tel=c.replace(/[^\d+]/g,'').replace(/^0(\d{9})$/,'33$1').replace(/^\+/,'');
 const link=location.href,txt=`Bonjour, j'ai signé le devis n° ${d.num} (Bon pour accord, ${X.s.nom}, le ${X.s.at}). Devis signé : `;
 const D=document.getElementById('done');D.hidden=false;D.innerHTML=`<p class="ok">✓ Devis signé le ${e(X.s.at)}</p>${payBlock()}
 <p style="margin-top:14px">Envoyez le devis signé à l'entreprise :</p>
-${/^\d{10,15}$/.test(tel)?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(txt+link)}">Par WhatsApp</a>`:''}<a class="btn${/^\d{10,15}$/.test(tel)?' gh':''}" href="mailto:${mail}?subject=${encodeURIComponent('Devis '+d.num+' signé')}&body=${encodeURIComponent(txt+'\n'+link+'\n')}">Par email</a><button type="button" class="btn gh" onclick="window.print()">Télécharger le PDF</button>`}
+${/^\d{10,15}$/.test(tel)?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(txt+link)}">Par WhatsApp</a>`:''}<a class="btn${/^\d{10,15}$/.test(tel)?' gh':''}" href="mailto:${mail}?subject=${encodeURIComponent('Devis '+d.num+' signé')}&body=${encodeURIComponent(txt+'\n'+link+'\n')}">Par email</a><button type="button" class="btn gh" id="spdf">Télécharger le PDF</button>`;document.getElementById('spdf').onclick=async()=>{try{OVPDF.save(await OVPDF.make(P),OVPDF.name('Devis signe '+d.num)+'.pdf')}catch(_){window.print()}}}
 (async()=>{const h=location.hash.slice(1);if(!h){P.innerHTML='<p>Lien incomplet : demandez à l\'entreprise de vous renvoyer le lien du devis.</p>';return}
 try{X=await OV.unpack(h)}catch(_){P.innerHTML='<p>Ce lien de devis est abîmé (souvent coupé en deux par la messagerie). Demandez à l\'entreprise de vous le renvoyer.</p>';return}
 draw();if(X.s){doneView();document.getElementById('top').textContent='Devis signé';return}
 document.getElementById('form').hidden=false;
+if(X.demo)document.getElementById('top').innerHTML='<b>Démonstration.</b> Voici ce que votre client voit sur son téléphone. Signez à sa place, en bas de la page, pour essayer. Rien n\'est envoyé.';
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');let drawn=false,down=false;
 function size(){const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;cx.scale(2,2);cx.lineWidth=2.4;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#14213d'}size();
 const pt=ev=>{const r=cv.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};

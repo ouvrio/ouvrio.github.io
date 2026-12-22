@@ -9,15 +9,15 @@ const isPro=()=>!!(st.key&&st.ok);
 const docs=()=>JSON.parse(localStorage.getItem(DK)||'[]');
 const yr=new Date().getFullYear();
 let mode='devis';
-const ref=new URLSearchParams(location.search).get('ref');
+const ref=window.OVREF||'';window.OVPRO=isPro;
 const checkoutUrl=()=>OV.checkout+'?reference_id='+encodeURIComponent('gen-'+(ref||'direct'));
 
 function offer(){box.innerHTML=`<p><b>Ouvrio Pro : vos devis et factures sans logo Ouvrio, à votre nom.</b></p>
 <ul class="src" style="margin:0 0 12px;padding-left:18px"><li>Votre logo, sans mention Ouvrio sur le PDF</li><li>Devis enregistrés et numérotés automatiquement</li><li>Devis → facture ou facture d'acompte en 1 clic</li><li>Lien « Bon pour accord » : le client signe sur son téléphone, voit votre RIB pour l'acompte</li></ul>
-<a class="btn" style="background:#e0b083;color:#0b0b0c;font-weight:700" href="${checkoutUrl()}" rel="noopener">Activer Pro : 1 € le 1er mois jusqu’au 31/12</a>
+<a class="btn" style="background:#e0b083;color:#0b0b0c;font-weight:700" href="${checkoutUrl()}" rel="noopener">Activer Pro : 1 € le 1er mois jusqu’au 31/12</a> <button type="button" class="btn gh" id="pdemo">Essayer la signature client</button>
 <p class="src" style="margin:8px 0 12px">Puis 19 € TTC/mois, sans engagement, résiliable en 1 clic. Paiement sécurisé par Polar. Vous recevez votre clé tout de suite.</p>
 <details><summary class="src" style="cursor:pointer">J'ai déjà ma clé Ouvrio Pro</summary><div style="display:flex;gap:8px;margin-top:8px"><input id="pkey" placeholder="OUVRIO-XXXX-XXXX" style="margin:0"><button type="button" class="btn" id="pgo">Activer</button></div><p class="src" id="pmsg" style="margin-top:6px"></p></details>`;
-document.getElementById('pgo').onclick=activate}
+document.getElementById('pgo').onclick=activate;document.getElementById('pdemo').onclick=demoSign}
 
 async function activate(){const k=document.getElementById('pkey').value.trim(),m=document.getElementById('pmsg');if(!k){m.textContent='Collez votre clé.';return}m.textContent='Vérification…';
 try{const r=await OV.validate(k);if(!r.ok){m.textContent=r.reason;return}st.key=k;st.ok=true;st.at=Date.now();save();ui();post()}catch(_){m.textContent='Pas de connexion pour vérifier la clé. Réessayez dans un instant.'}}
