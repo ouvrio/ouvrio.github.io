@@ -197,7 +197,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ouvrio.github.io/#org","name":"Ouvrio","url":"https://ouvrio.github.io/","logo":"https://ouvrio.github.io/img/logo-ouvrio.png","email":"ouvrio@proton.me"},{"@type":"WebSite","@id":"https://ouvrio.github.io/#site","name":"Ouvrio","url":"https://ouvrio.github.io/","publisher":{"@id":"https://ouvrio.github.io/#org"},"inLanguage":"fr-FR"}]}</script>
 <script>(function(){var q=new URLSearchParams(location.search),r=q.get("ref")||q.get("utm_source");window.goatcounter={referrer:function(){return r||document.referrer}}})()</script><script data-goatcounter="https://ouvrio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
-<body><a href="pro/?ref=home-bar" style="display:block;text-align:center;background:#e0b083;color:#0b0b0c;font:600 14px/1.4 Manrope,sans-serif;padding:10px 16px;text-decoration:none;position:fixed;left:0;right:0;bottom:0;z-index:90;box-shadow:0 -6px 20px rgba(0,0,0,.35)">Nouveau, disponible aujourd'hui : Ouvrio Pro, vos devis signés en ligne par le client. 9 € le 1er mois →</a>
+<body><a href="pro/?ref=home-bar" style="display:block;text-align:center;background:#e0b083;color:#0b0b0c;font:600 14px/1.4 Manrope,sans-serif;padding:10px 16px;text-decoration:none;position:fixed;left:0;right:0;bottom:0;z-index:90;box-shadow:0 -6px 20px rgba(0,0,0,.35)">Nouveau, disponible aujourd'hui : Ouvrio Pro, vos devis signés en ligne par le client. 1 € le 1er mois jusqu’au 31/12 →</a>
 <div class="glow" aria-hidden="true"></div>
 <div id="stage" aria-hidden="true"></div>
 
@@ -212,7 +212,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
  <span class="pill rv"><span class="dot"></span>Facture électronique obligatoire : <b id="jj">septembre 2027</b></span>
  <h1 class="rv" style="--d:.08s">Votre voix devient un <em>devis signé.</em></h1>
  <p class="lead rv" style="--d:.16s">Ouvrio fait les devis des artisans du bâtiment. Vous dictez depuis le chantier, le devis se chiffre, votre client le signe sur son téléphone, puis il devient facture en un clic. Sans appli à installer.</p>
- <div class="cta rv" style="--d:.24s"><a class="btn" href="pro/">Passer à Pro : 9 € le 1er mois <span class="ar">→</span></a><a class="btn ghost" href="devis-gratuit/?ref=hero#dicter">Essayer la dictée gratuite</a></div>
+ <div class="cta rv" style="--d:.24s"><a class="btn" href="pro/">Passer à Pro : 1 € le 1er mois jusqu’au 31/12 <span class="ar">→</span></a><a class="btn ghost" href="devis-gratuit/?ref=hero#dicter">Essayer la dictée gratuite</a></div>
  <div class="scrollhint rv" style="--d:.4s" aria-hidden="true"><i></i>Défiler</div>
 </div></section>
 
@@ -318,7 +318,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
  <div class="sec-head">
   <span class="eyebrow rv">Tarifs</span>
   <h2 class="rv">Un prix d'artisan, <em>pas d'éditeur.</em></h2>
-  <p class="lead rv">Le générateur reste gratuit. Pro ajoute la signature du client, l'acompte et la facture. Offre de lancement : 9 € le premier mois.</p>
+  <p class="lead rv">Le générateur reste gratuit. Pro ajoute la signature du client, l'acompte et la facture. Offre de fin d'année : 1 € le premier mois jusqu’au 31 décembre.</p>
  </div>
  <div class="plans" id="plans"></div>
  <p class="small" style="margin-top:22px">Prix TTC, par mois, sans engagement, résiliable en un clic depuis <a href="https://polar.sh/ouvrio/portal" rel="noopener">votre espace client</a>. Votre clé d'activation arrive par email juste après le paiement. Paiement sécurisé par Polar, revendeur agréé qui émet votre facture. Une question : <a href="mailto:ouvrio@proton.me">ouvrio@proton.me</a>.</p>
@@ -379,14 +379,14 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=tru
 /* pricing */
 const plans=[
  ['Gratuit','0 €','pour toujours','Pour faire un devis propre tout de suite',['Devis PDF avec TVA et mentions obligatoires','Dictée vocale des prestations','114 modèles par métier et par chantier','Sans inscription'],0,'devis-gratuit/?ref=tarifs#dicter','Faire un devis gratuit'],
- ['Pro','19 €','TTC / mois · 9 € le 1er mois','Pour faire signer et facturer',['Tout le gratuit, à votre nom et avec votre logo','Lien de signature en ligne pour le client','Acompte et RIB affichés au client','Devis → facture et facture d\'acompte en 1 clic','Devis enregistrés et numérotés'],1,'https://buy.polar.sh/polar_cl_37H50Mf0KJtwbk8COsIdCieRmEIfVhwDHhepe3GDDsr?reference_id=home-tarifs','Activer Ouvrio Pro']
+ ['Pro','19 €','TTC / mois · 1 € le 1er mois jusqu’au 31/12','Pour faire signer et facturer',['Tout le gratuit, à votre nom et avec votre logo','Lien de signature en ligne pour le client','Acompte et RIB affichés au client','Devis → facture et facture d\'acompte en 1 clic','Devis enregistrés et numérotés'],1,'https://buy.polar.sh/polar_cl_37H50Mf0KJtwbk8COsIdCieRmEIfVhwDHhepe3GDDsr?reference_id=home-tarifs','Activer Ouvrio Pro']
 ];
 $('plans').innerHTML=plans.map(([n,v,u,s,l,h,href,c])=>`<article class="plan ${h?'hl':''}">${h?'<span class="tg">Recommandé</span>':''}<h3>${n}</h3><p class="s">${s}</p><div class="price">${v}<small>${u}</small></div><div class="was"></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="${href}"${h?' rel="noopener"':''}>${c}</a></article>`).join('');
 
 /* faq */
 const faqs=[
  ['Est-ce que je dois installer une application ?','Non. Ouvrio s\'ouvre dans le navigateur de votre téléphone ou de votre ordinateur. L\'assistant WhatsApp, en préparation, ne demandera rien à installer non plus.'],
- ['Comment j\'active Ouvrio Pro ?','Vous payez en ligne par carte (9 € le premier mois, puis 19 € TTC par mois). Votre clé d\'activation arrive par email, vous la collez une fois dans le générateur et Pro est débloqué.'],
+ ['Comment j\'active Ouvrio Pro ?','Vous payez en ligne par carte (1 € le premier mois jusqu’au 31/12, puis 19 € TTC par mois). Votre clé d\'activation arrive par email, vous la collez une fois dans le générateur et Pro est débloqué.'],
  ['Mes devis et factures sont-ils conformes ?','Ils comportent les mentions obligatoires d\'un devis et d\'une facture d\'artisan, avec la bonne TVA. Le format électronique obligatoire en septembre 2027 passera par une plateforme agréée : ce branchement est en préparation et sera inclus dans Pro.'],
  ['Et si la dictée se trompe ?','Rien ne part sans vous. Vous relisez chaque ligne et vous corrigez au clavier avant de télécharger ou d\'envoyer le devis.'],
  ['Où sont stockés mes devis ?','Dans votre navigateur, sur votre appareil : rien n\'est envoyé sur nos serveurs. Utilisez toujours le même appareil, ou gardez vos PDF.'],

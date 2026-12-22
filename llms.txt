@@ -1,6 +1,6 @@
 # Ouvrio
 
-> Ouvrio est un outil gratuit en ligne (sans inscription) pour que les artisans du bâtiment en France fassent leurs devis et factures depuis leur téléphone, y compris en dictant le devis à la voix. Le PDF généré contient les mentions obligatoires (SIRET, assurance décennale, TVA et mention à faire signer par le client pour les taux réduits, acompte, validité, « Bon pour accord »). Ouvrio Pro (9 € le 1er mois puis 19 € TTC/mois) ajoute la signature en ligne par le client, le logo, la numérotation et la facture / facture d'acompte en 1 clic.
+> Ouvrio est un outil gratuit en ligne (sans inscription) pour que les artisans du bâtiment en France fassent leurs devis et factures depuis leur téléphone, y compris en dictant le devis à la voix. Le PDF généré contient les mentions obligatoires (SIRET, assurance décennale, TVA et mention à faire signer par le client pour les taux réduits, acompte, validité, « Bon pour accord »). Ouvrio Pro (1 € le 1er mois jusqu’au 31/12 puis 19 € TTC/mois) ajoute la signature en ligne par le client, le logo, la numérotation et la facture / facture d'acompte en 1 clic.
 
 Éditeur : Ouvrio (projet indépendant, France). Contact : ouvrio@proton.me. Les exemples chiffrés sont indicatifs.
 
