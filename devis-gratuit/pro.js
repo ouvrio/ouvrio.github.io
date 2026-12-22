@@ -46,7 +46,7 @@ document.getElementById('pbic').oninput=ev=>{st.bic=ev.target.value;save();post(
 }
 const confirmDel=x=>x&&window.confirm('Supprimer le devis '+x.num+' de ce navigateur ?');
 function flash(t){const l=document.getElementById('plink');if(l){l.innerHTML=`<p class="src" style="color:#7fd18b">${t}</p>`;setTimeout(()=>{if(l.textContent===t)l.innerHTML=''},2500)}}
-function store(extra){const d=data(),T=OV.totals(d),l=docs();const i=l.findIndex(x=>x.num===d.num);const prev=i>=0?l[i]:{};const rec={...prev,num:d.num,client:d.c_nom,ttc:T.ttc,at:Date.now(),d,...(extra||{})};if(i>=0)l[i]=rec;else l.unshift(rec);localStorage.setItem(DK,JSON.stringify(l.slice(0,300)))}
+function store(extra){const d=data(),T=OV.totals(d),l=docs();const i=l.findIndex(x=>x.num===d.num);const prev=i>=0?l[i]:{};const rec={...prev,num:d.num,client:d.c_nom,ttc:T.ttc,at:Date.now(),d,...(extra||{})};if(i>=0)l[i]=rec;else l.unshift(rec);const a=l.slice(0,300);/* mémoire du navigateur limitée : photos gardées sur les 20 derniers devis */a.forEach((x,k)=>{if(k>=20)a[k]=JSON.parse(OV.json(x))});try{localStorage.setItem(DK,JSON.stringify(a))}catch(_){localStorage.setItem(DK,OV.json(a))}}
 function setForm(d){d={hors:false,...d};for(const[k,v]of Object.entries(d)){if(k==='lines')continue;const el=f.elements[k];if(!el||!el.name)continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v}[...L.children].forEach(r=>r.remove());(d.lines||[]).forEach(addLine);render()}
 function openDoc(x){if(!x)return;mode='devis';setForm(x.d);ui();window.scrollTo({top:0,behavior:'smooth'})}
 function nextNum(){let max=0;for(const n of[...docs().map(x=>x.num),f.num.value]){const m=String(n||'').match(/(\d+)$/);if(m&&String(n).length-m[1].length<12)max=Math.max(max,+m[1]%100000)}const pre=(String(f.num.value).match(/^(.*?)\d+$/)||[0,'D-'+yr+'-'])[1];return pre+String(max+1).padStart(3,'0')}
@@ -60,7 +60,7 @@ const url='https://ouvrio.github.io/signer/#'+await OV.pack(payload);
 const txt=`Bonjour${d.c_nom?' '+d.c_nom:''}, voici le devis n° ${d.num} (${OV.eur(T.ttc)} TTC). Vous pouvez le lire et le signer en ligne (« Bon pour accord ») ici : `;
 const tel=String(d.c_contact||'').replace(/[^\d+]/g,'').replace(/^0(\d{9})$/,'33$1').replace(/^\+/,'');
 const mail=(String(d.c_contact||'').match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[''])[0];
-document.getElementById('plink').innerHTML=`<p class="src" style="margin:4px 0 8px">Envoyez ce lien au client : il lit le devis, signe au doigt et voit le montant de l'acompte${st.iban?' avec votre RIB':' (ajoutez votre IBAN dans Réglages pour qu\'il le voie)'}. Il vous renvoie ensuite le devis signé en 1 clic.${d.hors?'':' <b>Client particulier ?</b> Cochez « Client particulier » dans le devis avant d\'envoyer le lien, pour l\'informer de ses 14 jours de rétractation.'}</p>
+document.getElementById('plink').innerHTML=`<p class="src" style="margin:4px 0 8px">Envoyez ce lien au client : il lit le devis, signe au doigt et voit le montant de l'acompte${st.iban?' avec votre RIB':' (ajoutez votre IBAN dans Réglages pour qu\'il le voie)'}. Il vous renvoie ensuite le devis signé en 1 clic.${d.lines.some(l=>l.photo)?' Les photos sont dans le PDF, pas dans ce lien : envoyez aussi le PDF.':''}${d.hors?'':' <b>Client particulier ?</b> Cochez « Client particulier » dans le devis avant d\'envoyer le lien, pour l\'informer de ses 14 jours de rétractation.'}</p>
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${/^\d{10,15}$/.test(tel)?tel:''}?text=${encodeURIComponent(txt+url)}">WhatsApp</a><a class="btn gh" href="mailto:${mail}?subject=${encodeURIComponent('Devis n° '+d.num)}&body=${encodeURIComponent(txt+'\n'+url+'\n')}">Email</a><button type="button" class="btn gh" id="pcp">Copier le lien</button><a class="btn gh" target="_blank" rel="noopener" href="${url}">Voir</a>`;
 document.getElementById('pcp').onclick=async ev=>{try{await navigator.clipboard.writeText(url);ev.target.textContent='Lien copié ✓'}catch(_){prompt('Copiez ce lien :',url)}}}
 
@@ -73,7 +73,7 @@ if(mode!=='devis'){const d=data(),T=OV.totals(d),n=fnum(),h=P.querySelector('h3'
  const info=h&&h.nextElementSibling;
  if(h)h.textContent=(mode==='acompte'?"Facture d'acompte n° ":'Facture n° ')+n;
  if(info)info.innerHTML=`Date de facture : ${today} · Selon devis n° ${OV.esc(d.num)} accepté${d.debut?' · Travaux : '+OV.esc(d.debut):''}`;
- P.querySelectorAll('.sig,.ret,.frm').forEach(x=>x.remove());
+ P.querySelectorAll('.sig,.ret,.frm,.ph').forEach(x=>x.remove());
  const sm=P.querySelector('.sm');if(sm)sm.innerHTML=sm.innerHTML.replace('Devis gratuit.','')+` ${pay}Paiement à réception de facture. Pas d'escompte pour paiement anticipé.`;
  const tabs=P.querySelectorAll('table');const acd=P.querySelector('.ac');
  if(mode==='acompte'&&tabs.length===2){const ttc=T.ac,ht=Math.round(ttc/(1+T.t)*100)/100,tv=Math.round((ttc-ht)*100)/100;
