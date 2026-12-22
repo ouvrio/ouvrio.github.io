@@ -22,13 +22,16 @@ canvas{width:100%;height:160px;border:1px solid #ccc;border-radius:8px;backgroun
 <label>Votre signature (au doigt ou à la souris)<canvas id="cv"></canvas></label>
 <p><button type="button" class="btn gh" id="clr" style="padding:7px 14px;font-size:13px">Effacer la signature</button></p>
 <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="bpa" style="margin-top:4px"> <span>J'ai lu ce devis et je l'accepte : « Bon pour accord ».</span></label>
+<div id="ret" hidden><p style="margin:0 0 10px"><b>Vous pouvez changer d'avis pendant 14 jours</b>, sans donner de motif. L'information complète et le formulaire de rétractation sont dans le devis ci-dessus. Aucun paiement ne vous sera demandé pendant les 7 jours qui suivent la signature.</p>
+<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="inf" style="margin-top:4px"> <span>J'ai reçu cette information et le formulaire de rétractation, et j'accepte de recevoir mon exemplaire du devis signé en PDF.</span></label>
+<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="tot" style="margin-top:4px"> <span>Facultatif : je demande expressément que les travaux commencent avant la fin de ces 14 jours. Si je me rétracte ensuite, je paierai la part déjà réalisée. Une fois le contrat entièrement exécuté, je ne pourrai plus me rétracter.</span></label></div>
 <button type="button" class="btn" id="go" disabled>Signer le devis</button>
 <p class="muted">Signature électronique simple : votre nom, votre signature, la date et l'heure sont ajoutés au devis. Rien n'est enregistré sur un serveur ; vous renvoyez vous-même le devis signé à l'entreprise.</p>
 </div>
 <div class="card no-print" id="done" hidden></div>
 <p class="muted no-print" style="text-align:center">Lien de signature créé avec <a href="https://ouvrio.github.io/devis-gratuit/?ref=signer" style="color:#151515">Ouvrio</a>, l'outil de devis des artisans.</p>
 </div>
-<script src="../pro/doc.js"></script><script src="../devis-gratuit/pdf.js"></script>
+<script src="../pro/doc.js?v=2"></script><script src="../devis-gratuit/pdf.js?v=2"></script>
 <script>
 const P=document.getElementById('paper'),e=OV.esc,eur=OV.eur;let X=null;
 function draw(){const d=X.d,T=OV.totals(d);
@@ -36,11 +39,13 @@ P.innerHTML=`<div class="hd"><div><b style="font-size:14px">${e(d.e_nom)||'Entre
 <h3>Devis n° ${e(d.num)}${X.demo?' (démonstration)':''}</h3><div>Date : ${e(X.date)} · Validité : ${e(d.valid)}${d.debut?` · Début prévu : ${e(d.debut)}`:''}</div><div>Objet : ${e(d.objet)}</div>
 <table><thead><tr><th>Désignation</th><th class="n">Qté</th><th>Unité</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>${(d.lines||[]).map(l=>`<tr><td>${e(l.l)||'&nbsp;'}</td><td class="n">${(+l.q||0).toLocaleString('fr-FR')}</td><td>${e(l.u)}</td><td class="n">${eur(l.p)}</td><td class="n">${eur((+l.q||0)*(+l.p||0))}</td></tr>`).join('')}</tbody></table>
 <table class="tot" style="width:60%;margin-left:auto"><tr><td>Total HT</td><td class="n">${eur(T.ht)}</td></tr><tr><td>${d.e_franchise?'TVA non applicable, art. 293 B du CGI':'TVA '+(T.t*100).toLocaleString('fr-FR')+' %'}</td><td class="n">${eur(T.tva)}</td></tr><tr><td>Total TTC</td><td class="n">${eur(T.ttc)}</td></tr></table>
-${T.ac?`<div>Acompte à la signature : <b>${eur(T.ac)}</b> (${+d.acompte*100} %). Solde à la réception des travaux.</div>`:''}
+${T.ac?`<div>${OV.acompte(d,T.ac)}</div>`:''}
 <div class="sm" style="margin-top:8px">${d.e_ass?`Assurance décennale : ${e(d.e_ass)}. `:''}${T.t==0.1||T.t==0.055?'Mention TVA à taux réduit : en signant ce devis, le client certifie que les travaux portent sur des locaux à usage d\'habitation achevés depuis plus de deux ans et qu\'ils n\'ont pas pour effet, sur deux ans, de concourir à la production d\'un immeuble neuf ni d\'augmenter de plus de 10 % la surface de plancher existante'+(T.t==0.055?', et qu\'il s\'agit de travaux d\'amélioration de la qualité énergétique (art. 278-0 bis A du CGI)':' (art. 279-0 bis du CGI)')+'. Le client conserve un exemplaire signé. ':''}Pénalités de retard : 3 fois le taux d'intérêt légal ; indemnité forfaitaire pour frais de recouvrement : 40 € (clients professionnels).</div>
-<div class="sig"><div><b>L'entreprise</b></div><div><b>Le client</b> : date, signature et mention « Bon pour accord »${X.s?`<img src="${X.s.img}" alt="signature"><span>Bon pour accord, ${e(X.s.nom)}<br>Signé électroniquement le ${e(X.s.at)}</span>`:''}</div></div>`;
+${OV.retract(d,X.s)}
+<div class="sig"><div><b>L'entreprise</b></div><div><b>Le client</b> : date, signature et mention « Bon pour accord »${X.s?`<img src="${X.s.img}" alt="signature"><span>Bon pour accord, ${e(X.s.nom)}<br>Signé électroniquement le ${e(X.s.at)}</span>`:''}</div></div>${OV.retForm(d,X.date)}`;
 document.title=(X.s?'Devis signé ':'Devis ')+d.num+' - '+(d.c_nom||'client')}
-function payBlock(){const T=OV.totals(X.d);if(!T.ac)return'';return`<h3 style="margin:16px 0 6px">Acompte à verser : ${eur(T.ac)}</h3>${X.iban?`<p>Par virement à ${e(X.d.e_nom)} :</p><p class="iban">IBAN ${e(X.iban)}${X.bic?'<br>BIC '+e(X.bic):''}</p><p class="muted">Référence à indiquer : Devis ${e(X.d.num)}</p><p class="muted">Si ce devis a été conclu à votre domicile ou à distance, vous disposez de 14 jours pour vous rétracter et l'acompte ne peut être versé qu'à partir du 8e jour suivant la signature (sauf travaux urgents demandés par vous).</p>`:`<p class="muted">L'entreprise vous indiquera comment verser l'acompte.</p>`}`}
+const jour=n=>{const t=new Date(X.s.ts);t.setDate(t.getDate()+n);return t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+function payBlock(){const T=OV.totals(X.d);if(!T.ac)return'';return`<h3 style="margin:16px 0 6px">Acompte à verser${X.d.hors?` à partir du ${jour(8)}`:''} : ${eur(T.ac)}</h3>${X.d.hors?'<p>Aucun paiement n\'est à faire avant cette date.</p>':''}${X.iban?`<p>Par virement à ${e(X.d.e_nom)} :</p><p class="iban">IBAN ${e(X.iban)}${X.bic?'<br>BIC '+e(X.bic):''}</p><p class="muted">Référence à indiquer : Devis ${e(X.d.num)}</p>${X.d.hors?'':`<p class="muted">Vous êtes un particulier ? Si ce devis a été conclu à votre domicile, l'acompte ne peut être versé qu'à partir du 8e jour suivant la signature et vous disposez de 14 jours pour vous rétracter, sauf travaux urgents demandés par vous.</p>`}`:`<p class="muted">L'entreprise vous indiquera comment verser l'acompte.</p>`}`}
 function demoDone(){const D=document.getElementById('done');D.hidden=false;const r=String(X.ref||'direct').replace(/[^\w-]/g,'').slice(0,40)+'-demo';
 D.innerHTML=`<p class="ok">✓ Devis signé le ${e(X.s.at)}</p><p>C'est tout ce que votre client aura à faire. Avec un vrai devis, il voit ensuite l'acompte à verser et votre RIB, puis vous renvoie le devis signé par WhatsApp ou par email.</p><p><b>Ouvrio Pro : votre logo, la signature en ligne, la facture en 1 clic.</b><br>1 € le 1er mois jusqu’au 31/12, puis 19 € TTC par mois, sans engagement.</p><a class="btn" id="dpro" href="../pro/?ref=${r}">Voir Ouvrio Pro</a><a class="btn gh" href="../devis-gratuit/">Revenir à mon devis</a>`;
 document.getElementById('dpro').onclick=()=>{try{goatcounter.count({path:'evt-clic-pro-'+r,title:'clic-pro',event:true})}catch(_){}};
@@ -49,7 +54,9 @@ function doneView(){if(X.demo)return demoDone();const d=X.d,c=String(d.e_contact
 const link=location.href,txt=`Bonjour, j'ai signé le devis n° ${d.num} (Bon pour accord, ${X.s.nom}, le ${X.s.at}). Devis signé : `;
 const D=document.getElementById('done');D.hidden=false;D.innerHTML=`<p class="ok">✓ Devis signé le ${e(X.s.at)}</p>${payBlock()}
 <p style="margin-top:14px">Envoyez le devis signé à l'entreprise :</p>
-${/^\d{10,15}$/.test(tel)?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(txt+link)}">Par WhatsApp</a>`:''}<a class="btn${/^\d{10,15}$/.test(tel)?' gh':''}" href="mailto:${mail}?subject=${encodeURIComponent('Devis '+d.num+' signé')}&body=${encodeURIComponent(txt+'\n'+link+'\n')}">Par email</a><button type="button" class="btn gh" id="spdf">Télécharger le PDF</button>`;document.getElementById('spdf').onclick=async()=>{try{OVPDF.save(await OVPDF.make(P),OVPDF.name('Devis signe '+d.num)+'.pdf')}catch(_){window.print()}}}
+${/^\d{10,15}$/.test(tel)?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(txt+link)}">Par WhatsApp</a>`:''}<a class="btn${/^\d{10,15}$/.test(tel)?' gh':''}" href="mailto:${mail}?subject=${encodeURIComponent('Devis '+d.num+' signé')}&body=${encodeURIComponent(txt+'\n'+link+'\n')}">Par email</a><button type="button" class="btn gh" id="spdf">Télécharger le PDF</button>`;document.getElementById('spdf').onclick=async()=>{try{OVPDF.save(await OVPDF.make(P),OVPDF.name('Devis signe '+d.num)+'.pdf')}catch(_){window.print()}};
+if(d.hors){const t2=`Bonjour, je vous notifie ma rétractation du contrat correspondant au devis n° ${d.num}${d.objet?' ('+d.objet+')':''}, signé le ${X.s.at}. Nom : ${X.s.nom}. Adresse : ${d.c_adr||''}. Date : ${new Date().toLocaleDateString('fr-FR')}.`;
+D.insertAdjacentHTML('beforeend',`<p class="muted" style="margin-top:14px"><b>Gardez votre exemplaire :</b> téléchargez le PDF, il contient le formulaire de rétractation.</p><details><summary style="cursor:pointer">Me rétracter de ce contrat</summary><p class="muted">Vous avez 14 jours. Envoyez ce message à l'entreprise et gardez-en une copie :</p><p>${e(t2)}</p>${/^\d{10,15}$/.test(tel)?`<a class="btn gh" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(t2)}">Par WhatsApp</a>`:''}<a class="btn gh" href="mailto:${mail}?subject=${encodeURIComponent('Rétractation, devis '+d.num)}&body=${encodeURIComponent(t2)}">Par email</a></details>`)}}
 (async()=>{const h=location.hash.slice(1);if(!h){P.innerHTML='<p>Lien incomplet : demandez à l\'entreprise de vous renvoyer le lien du devis.</p>';return}
 try{X=await OV.unpack(h)}catch(_){P.innerHTML='<p>Ce lien de devis est abîmé (souvent coupé en deux par la messagerie). Demandez à l\'entreprise de vous le renvoyer.</p>';return}
 draw();if(X.s){doneView();document.getElementById('top').textContent='Devis signé';return}
@@ -62,11 +69,11 @@ cv.onpointerdown=ev=>{down=true;cv.setPointerCapture(ev.pointerId);const[x,y]=pt
 cv.onpointermove=ev=>{if(!down)return;const[x,y]=pt(ev);cx.lineTo(x,y);cx.stroke();drawn=true;chk()};
 cv.onpointerup=cv.onpointercancel=()=>{down=false};
 document.getElementById('clr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);drawn=false;chk()};
-const nom=document.getElementById('nom'),bpa=document.getElementById('bpa'),go=document.getElementById('go');
-function chk(){go.disabled=!(drawn&&nom.value.trim().length>1&&bpa.checked)}nom.oninput=chk;bpa.onchange=chk;
+const nom=document.getElementById('nom'),bpa=document.getElementById('bpa'),go=document.getElementById('go'),inf=document.getElementById('inf'),tot=document.getElementById('tot');document.getElementById('ret').hidden=!X.d.hors;
+function chk(){go.disabled=!(drawn&&nom.value.trim().length>1&&bpa.checked&&(!X.d.hors||inf.checked))}inf.onchange=chk;nom.oninput=chk;bpa.onchange=chk;
 go.onclick=async()=>{const o=document.createElement('canvas');o.width=300;o.height=100;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,300,100);ox.drawImage(cv,0,0,300,100);
 const at=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
-X.s={nom:nom.value.trim(),at,img:o.toDataURL('image/jpeg',.6)};history.replaceState(null,'','#'+await OV.pack(X));
+X.s={nom:nom.value.trim(),at,ts:Date.now(),...(X.d.hors?{inf:1,tot:tot.checked?1:0}:{}),img:o.toDataURL('image/jpeg',.6)};history.replaceState(null,'','#'+await OV.pack(X));
 document.getElementById('form').hidden=true;draw();doneView();document.getElementById('done').scrollIntoView({behavior:'smooth'})};
 })();
 </script></body></html>
