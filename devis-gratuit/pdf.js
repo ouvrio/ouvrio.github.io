@@ -28,9 +28,9 @@ const right=head.map(h=>h.classList.contains('n'));
 const cell=(t,i,yy,size,bold,col)=>{set(size,bold,col);if(right[i])doc.text(t,X[i]+P[i]*CW-6,yy+size,{align:'right'});else doc.text(t,X[i]+6,yy+size)};
 const top=()=>{doc.setFillColor('#151515');doc.rect(M,y,CW,21,'F');head.forEach((h,i)=>cell(clean(h.textContent),i,y+6,9,true,'#ffffff'));y+=21};
 room(60);y+=8;top();
-for(const r of rows){const T=[...r.children].map(c=>clean(c.textContent));set(9.5);const L=doc.splitTextToSize(T[0]||' ',P[0]*CW-12),h=L.length*12.5+10;
+for(const r of rows){const T=[...r.children].map(c=>clean(c.textContent));set(9.5);const L=doc.splitTextToSize(T[0]||' ',P[0]*CW-12),im=r.querySelector('img'),hi=im&&im.naturalWidth?im.naturalHeight*Math.min(96/im.naturalWidth,72/im.naturalHeight)+5:0,h=hi+L.length*12.5+10;
 if(y+h>BOT){doc.addPage();y=M;top()}
-L.forEach((l,k)=>cell(l,0,y+5+k*12.5,9.5));T.slice(1).forEach((t,i)=>cell(t,i+1,y+5,9.5));y+=h;doc.setDrawColor('#e0e0e0');doc.setLineWidth(.6);doc.line(M,y,M+CW,y)}
+if(hi)image(im,X[0]+6,y+5,96,72);L.forEach((l,k)=>cell(l,0,y+5+hi+k*12.5,9.5));T.slice(1).forEach((t,i)=>cell(t,i+1,y+5,9.5));y+=h;doc.setDrawColor('#e0e0e0');doc.setLineWidth(.6);doc.line(M,y,M+CW,y)}
 y+=8}
 function totals(el){const rows=[...el.querySelectorAll('tr')],w=CW*.56,x=M+CW-w;const wrap=rows.map(r=>{set(10);return doc.splitTextToSize(clean(r.children[0].textContent),w*.62)});
 room(wrap.reduce((s,l)=>s+l.length*13+4,12));
