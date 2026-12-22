@@ -10,7 +10,7 @@ const docs=()=>JSON.parse(localStorage.getItem(DK)||'[]');
 const yr=new Date().getFullYear();
 let mode='devis';
 const ref=window.OVREF||'';window.OVPRO=isPro;
-const checkoutUrl=()=>OV.checkout+'?reference_id='+encodeURIComponent('gen-'+(ref||'direct'));
+const checkoutUrl=()=>OV.checkout+'?locale=fr&reference_id='+encodeURIComponent('gen-'+(ref||'direct'));
 
 function offer(){box.innerHTML=`<p><b>Ouvrio Pro : vos devis et factures sans logo Ouvrio, à votre nom.</b></p>
 <ul class="src" style="margin:0 0 12px;padding-left:18px"><li>Votre logo, sans mention Ouvrio sur le PDF</li><li>Devis enregistrés et numérotés automatiquement</li><li>Devis → facture ou facture d'acompte en 1 clic</li><li>Lien « Bon pour accord » : le client signe sur son téléphone, voit votre RIB pour l'acompte</li></ul>

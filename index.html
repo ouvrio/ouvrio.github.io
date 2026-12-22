@@ -379,7 +379,7 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=tru
 /* pricing */
 const plans=[
  ['Gratuit','0 €','pour toujours','Pour faire un devis propre tout de suite',['Devis PDF avec TVA et mentions obligatoires','Dictée vocale des prestations','114 modèles par métier et par chantier','Sans inscription'],0,'devis-gratuit/?ref=tarifs#dicter','Faire un devis gratuit'],
- ['Pro','19 €','TTC / mois · 1 € le 1er mois jusqu’au 31/12','Pour faire signer et facturer',['Tout le gratuit, à votre nom et avec votre logo','Lien de signature en ligne pour le client','Acompte et RIB affichés au client','Devis → facture et facture d\'acompte en 1 clic','Devis enregistrés et numérotés'],1,'https://buy.polar.sh/polar_cl_37H50Mf0KJtwbk8COsIdCieRmEIfVhwDHhepe3GDDsr?reference_id=home-tarifs','Activer Ouvrio Pro']
+ ['Pro','19 €','TTC / mois · 1 € le 1er mois jusqu’au 31/12','Pour faire signer et facturer',['Tout le gratuit, à votre nom et avec votre logo','Lien de signature en ligne pour le client','Acompte et RIB affichés au client','Devis → facture et facture d\'acompte en 1 clic','Devis enregistrés et numérotés'],1,'https://buy.polar.sh/polar_cl_37H50Mf0KJtwbk8COsIdCieRmEIfVhwDHhepe3GDDsr?locale=fr&amp;reference_id=home-tarifs','Activer Ouvrio Pro']
 ];
 $('plans').innerHTML=plans.map(([n,v,u,s,l,h,href,c])=>`<article class="plan ${h?'hl':''}">${h?'<span class="tg">Recommandé</span>':''}<h3>${n}</h3><p class="s">${s}</p><div class="price">${v}<small>${u}</small></div><div class="was"></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="${href}"${h?' rel="noopener"':''}>${c}</a></article>`).join('');
 
