@@ -9,6 +9,7 @@
 - [Ouvrio Pro](https://ouvrio.github.io/pro/): signature en ligne, facture, facture d'acompte, logo
 
 ## Guides (règles fiscales et juridiques)
+- [Droit de rétractation sur un devis de travaux : 14 jours, formulaire, acompte](https://ouvrio.github.io/droit-retractation-devis-travaux/): Devis signé chez un particulier : quand le délai de 14 jours s'applique, le formulaire à joindre, l'acompte interdit pendant 7 jours, commencer plus tôt, urgences.
 - [Acompte sur devis artisan : combien demander, acompte ou arrhes, TVA](https://ouvrio.github.io/acompte-devis-artisan/): Acompte ou arrhes sur un devis de travaux : la différence, le pourcentage d'usage (30 %), le délai de 7 jours hors établissement, la phrase à écrire et la facture d'acompte.
 - [Attestation TVA 10 % et 5,5 % : fin du Cerfa 1301-SD, la mention à mettre sur le devis](https://ouvrio.github.io/attestation-tva-taux-reduit/): Depuis 2025, l'attestation Cerfa pour la TVA réduite est remplacée par une mention signée par le client sur le devis ou la facture. Conditions, exemple de mention et pièges (chaudière gaz, extension, photovoltaïque).
 - [Travaux supplémentaires : faire signer un avenant au devis (modèle et règles)](https://ouvrio.github.io/avenant-devis-travaux-supplementaires/): Travaux en plus découverts sur le chantier : comment les faire accepter par écrit pour être payé. Avenant au devis, règle du marché à forfait (art. 1793), seuil de 1 500 €, exemple et erreurs à éviter.

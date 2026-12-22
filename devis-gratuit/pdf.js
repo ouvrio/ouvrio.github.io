@@ -44,6 +44,13 @@ function foot(el){room(54);y+=8;const p=el.querySelector('path');let x=M+CW/2-12
 if(p){doc.setFillColor('#151515');/* un seul rectangle par suite de modules, pour un QR net */
 const S=[...p.getAttribute('d').matchAll(/M(\d+) (\d+)h1/g)].map(a=>[+a[1],+a[2]]);let i=0;const u=44/33;while(i<S.length){let n=1;while(i+n<S.length&&S[i+n][1]===S[i][1]&&S[i+n][0]===S[i][0]+n)n++;doc.rect(x+S[i][0]*u,y+S[i][1]*u,n*u+.05,u+.05,'F');i+=n}}
 let yy=y+4;lines(el).forEach((l,k)=>{yy=para(l,x+56,240,k?8:9.5,!k,k?'#777777':'#151515',12,yy)});y+=48}
+/* information sur la rétractation : encadré, avec la case de demande de début anticipé */
+function retract(el){y+=6;[...el.children].forEach((p,i)=>{const t=clean(p.textContent),ck=p.querySelector('.ck'),x=ck?13:0;set(i?7.8:9,!i);const L=doc.splitTextToSize(t,CW-x);
+if(ck)room(L.length*10.4+4);if(ck){doc.setDrawColor('#151515');doc.setLineWidth(.8);doc.rect(M+.5,y+1.5,7.5,7.5);if(ck.classList.contains('on')){doc.setFillColor('#151515');doc.rect(M+2.2,y+3.2,4.1,4.1,'F')}}
+for(const l of L){room(10.4);set(i?7.8:9,!i,i?'#333333':'#151515');doc.text(l,M+x,y+(i?7.8:9));y+=i?10.4:13}y+=3})}
+/* formulaire de rétractation : page à part, que le client peut détacher */
+function form(el){doc.addPage();y=M;[...el.children].forEach((p,i)=>{const bl=p.classList.contains('bl');if(bl)y+=12;flow(clean(p.textContent),i?10:15,!i,i?'#333333':'#151515',i?14:22);
+if(bl){y+=16;doc.setDrawColor('#999999');doc.setLineWidth(.6);doc.line(M,y,M+CW,y)}y+=7})}
 for(const c of paper.children){
 if(c.matches('.hd'))header(c);
 else if(c.matches('h3')){room(40);flow(clean(c.textContent),16,true,'#151515',22)}
@@ -51,6 +58,8 @@ else if(c.matches('table.tot'))totals(c);
 else if(c.matches('table'))table(c);
 else if(c.matches('.sig'))sign(c);
 else if(c.matches('.foot'))foot(c);
+else if(c.matches('.ret'))retract(c);
+else if(c.matches('.frm'))form(c);
 else if(c.matches('.sm')){y+=5;flow(clean(c.textContent),7.8,false,'#555555',10.4)}
 else{const t=lines(c);t.forEach(l=>flow(l,10,false,'#151515',14))}}
 const n=doc.getNumberOfPages();if(n>1)for(let i=1;i<=n;i++){doc.setPage(i);set(8,false,'#777777');doc.text(i+' / '+n,W-M,H-18,{align:'right'})}
