@@ -1,0 +1,1 @@
+jspdf.umd.min.js : jsPDF, licence MIT (parallax/jsPDF). sans-*.ttf : sous-ensembles de Liberation Sans, licence SIL OFL 1.1.
