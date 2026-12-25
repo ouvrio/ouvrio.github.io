@@ -405,7 +405,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').que
   document.body.appendChild(f);f.submit()}});
 if(location.hash==='#merci'){$('msg').textContent='Merci, c\'est noté ! On vous prévient dès que l\'assistant WhatsApp ouvre pour votre métier.';$('liste').scrollIntoView()}
 
-/* ===== 3D stage : une onde vocale en métal qui devient un vrai devis ===== */
+/* ===== 3D stage : une onde vocale en métal qui devient un devis 3D, puis se transforme en vrai devis ===== */
 const stage=$('stage'),cv=document.createElement('canvas');
 const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
 if(gl){stage.appendChild(cv);
@@ -459,12 +459,18 @@ function sheet(state,boxes){
 const boxes=[];sheet(0,boxes);
 const px2=(bx,by)=>[(bx/TW-.5)*W,(.5-by/TH)*H];
 const segs=[];boxes.forEach(([bx,by,bw,bh])=>{const n=Math.max(1,Math.round(bw/70));for(let i=0;i<n;i++)segs.push([bx+bw*i/n,by,bw/n-4,bh])});
-const pA=[],sA=[],pB=[],sB=[],seed=[];
+const pA=[],sA=[],pB=[],sB=[],pC=[],sC=[],seed=[];
+// layout B : le devis 3D d'origine (barres abstraites + signature)
+const rows=[[.9],[.5,.35],[],[1.1,.3],[.8,.42,.3],[1.0,.55],[.6,.3,.4],[],[.7,.6],[.85,.5],[.5,.3,.6],[],[.45,.5],[1.3],[],[.6,.25]];
+rows.forEach((r,ri)=>{let x=-W/2+.25;const y=1.2-ri*.16;r.forEach(w=>{const right=(ri===13||ri===15);const xx=right?W/2-.25-w:x;
+ if(pB.length<N*3){pB.push(xx+w/2,y,.02);sB.push(w,ri===0?.07:.035,.02)}x+=w+.08})});
+{const k0=pB.length/3,rest=N-k0;for(let j=0;j<rest;j++){const t=j/rest;pB.push(-.85+t*.75,-1.13+.09*Math.sin(t*15)*Math.sin(t*3.1),.025);sB.push(.028,.028,.02)}}
+// layout C : chaque barre glisse vers une ligne du vrai devis avant de se fondre dans l'encre
 for(let i=0;i<N;i++){const a=i/N*Math.PI*2,h=.18+1.05*Math.pow(Math.abs(Math.sin(i*.31)*Math.cos(i*.083+1)),1.4);
  pA.push(Math.cos(a)*1.75,0,Math.sin(a)*1.75);sA.push(.034,h,.034);seed.push(rnd());
  let s=segs[i%segs.length];if(i>=segs.length){const t=(i-segs.length)/(N-segs.length);s=[84+50+t*330,1140-26*Math.sin(t*15)*Math.sin(t*3.2),10,10]}
- const [X,Y]=px2(s[0]+s[2]/2,s[1]+s[3]/2);pB.push(X,Y,.0);sB.push(Math.max(.02,s[2]/TW*W),Math.max(.018,s[3]/TH*H),.025)}
-pA.push(0,0,0);sA.push(0,0,0);pB.push(0,0,-.03);sB.push(W,H,.014);seed.push(2);
+ const [X,Y]=px2(s[0]+s[2]/2,s[1]+s[3]/2);pC.push(X,Y,.0);sC.push(Math.max(.02,s[2]/TW*W),Math.max(.018,s[3]/TH*H),.025)}
+pA.push(0,0,0);sA.push(0,0,0);pB.push(0,0,-.03);sB.push(W,H,.014);pC.push(0,0,-.03);sC.push(W,H,.014);seed.push(2);
 const M=N+1;
 const box=new Float32Array([
 -.5,-.5,.5,0,0,1,.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,.5,.5,0,0,1,
@@ -475,9 +481,9 @@ const box=new Float32Array([
 -.5,-.5,-.5,-1,0,0,-.5,-.5,.5,-1,0,0,-.5,.5,.5,-1,0,0,-.5,-.5,-.5,-1,0,0,-.5,.5,.5,-1,0,0,-.5,.5,-.5,-1,0,0]);
 const vs=`#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;
-layout(location=2)in vec3 pa;layout(location=3)in vec3 sa;layout(location=4)in vec3 pb;layout(location=5)in vec3 sb;layout(location=6)in float sd;
+layout(location=2)in vec3 pa;layout(location=3)in vec3 sa;layout(location=4)in vec3 pb;layout(location=5)in vec3 sb;layout(location=6)in float sd;layout(location=7)in vec3 pc;layout(location=8)in vec3 scc;
 uniform mat4 P;uniform mat4 V;uniform float m,t,rev,fly;uniform vec2 off;
-out vec3 vn,vw;out vec2 uv;out float vs,vf;
+out vec3 vn,vw;out vec2 uv;out float vs,vf,vg;
 mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
 mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
 void main(){
@@ -487,21 +493,25 @@ void main(){
  vec3 lp=mix(pa,pb,k)+vec3(0,sin(t*1.3+sd*9.)*.04*(1.-k),0);
  vec3 sc=mix(s,sb,k);
  lp+=vec3(sin(sd*71.),cos(sd*53.),sin(sd*97.))*.5*sin(k*3.14159)*(1.-pl);
- sc*=1.-rev*(1.-pl);
- float mm=smoothstep(0.,1.,m);
- mat3 R=ry(mix(t*.12,-.2+sin(t*.4)*.035,mm)+off.y*(1.-.6*mm))*rx(mix(.42,.04,mm)+off.x*.3*(1.-.6*mm));
+ // transformation : les barres glissent vers le texte réel puis s'effacent dans le papier
+ float kr=(1.-pl)*smoothstep(fract(sd*13.7)*.35,fract(sd*13.7)*.35+.4,rev);
+ lp=mix(lp,pc,kr);sc=mix(sc,scc,kr);
+ sc*=1.-smoothstep(.6,1.,rev)*(1.-pl);
+ float mm=smoothstep(0.,1.,m),rr=smoothstep(0.,1.,rev);
+ mat3 R=ry(mix(t*.12,mix(-.38,-.2,rr)+sin(t*.4)*.04,mm)+off.y*(1.-.6*rr))*rx(mix(.42,mix(.08,.04,rr),mm)+off.x*.3*(1.-.6*rr));
  vec3 wp=R*(p*sc+lp);
  wp.y+=fly*.06;
- vw=wp;vn=R*n;vs=sd;uv=p.xy+.5;vf=n.z;
+ vw=wp;vn=R*n;vs=sd;uv=p.xy+.5;vf=n.z;vg=sin(kr*3.14159);
  gl_Position=P*V*vec4(wp,1);
 }`;
 const fs=`#version 300 es
-precision highp float;in vec3 vn,vw;in vec2 uv;in float vs,vf;
+precision highp float;in vec3 vn,vw;in vec2 uv;in float vs,vf,vg;
 uniform vec3 cam;uniform float rev,s1,s2;uniform sampler2D t0,t1,t2;out vec4 o;
 void main(){
  vec3 N=normalize(vn),Vd=normalize(cam-vw),L=normalize(vec3(-.6,.9,.7)),L2=normalize(vec3(.8,-.2,.4));
  vec3 cu=vec3(.88,.69,.51),ch=vec3(.93,.9,.86);
  vec3 base=mix(ch,cu,step(.62,fract(vs*7.13)));
+ base=mix(base,vec3(1.,.78,.55),vg*.85);
  vec3 R=reflect(-Vd,N);
  float env=smoothstep(-.3,1.,R.y);
  vec3 envc=mix(vec3(.05,.05,.06),vec3(1.,.93,.84),env)+vec3(.9,.55,.3)*pow(max(dot(R,L2),0.),6.)*.6;
@@ -513,7 +523,8 @@ void main(){
   vec3 dark=vec3(.075,.078,.085)+fr*vec3(.5,.38,.28)*.8+spec*.15;
   vec3 tex=mix(mix(texture(t0,uv).rgb,texture(t1,uv).rgb,s1),texture(t2,uv).rgb,s2);
   vec3 paper=tex*(.9+.1*max(dot(N,L),0.))+spec*.04;
-  c=vf>.5?mix(dark,paper,rev):mix(dark,vec3(.82,.79,.74),rev*.6);
+  float tr=smoothstep(.4,1.,rev);
+  c=vf>.5?mix(dark,paper,tr):mix(dark,vec3(.82,.79,.74),tr*.6);
  }
  o=vec4(c,1);
 }`;
@@ -523,7 +534,7 @@ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,box,gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
 gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
-[[pA,2,3],[sA,3,3],[pB,4,3],[sB,5,3],[seed,6,1]].forEach(([a,l,s])=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(l,1)});
+[[pA,2,3],[sA,3,3],[pB,4,3],[sB,5,3],[seed,6,1],[pC,7,3],[sC,8,3]].forEach(([a,l,s])=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(l,1)});
 const U=n=>gl.getUniformLocation(pr,n);const uP=U('P'),uV=U('V'),um=U('m'),ut=U('t'),urev=U('rev'),us1=U('s1'),us2=U('s2'),ufly=U('fly'),uoff=U('off'),ucam=U('cam');
 const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
 const texs=[0,1,2].map(i=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx);gl.uniform1i(U('t'+i),i);return tx});
@@ -543,9 +554,9 @@ const cl=v=>Math.min(1,Math.max(0,v));
 let cm=0,crev=0,cs1=0,cs2=0,vis=true;
 function targets(){const vh=innerHeight;
  const c1=chaps[1].getBoundingClientRect(),c2=chaps[2].getBoundingClientRect(),c3=chaps[3].getBoundingClientRect();
- const m=cl((vh*.95-c1.top)/(vh*.8));
- const rev=cl((vh*.95-c1.top)/(vh*.8)*1.6-.75);
- const s1=cl((vh*.75-c2.top)/(vh*.45));
+ const m=cl((vh*.9-c1.top)/(vh*.9));
+ const rev=cl((vh*.95-c2.top)/(vh*.7));
+ const s1=cl((vh*.3-c2.top)/(vh*.3));
  const s2=cl((vh*.75-c3.top)/(vh*.45));
  const dr=demo.getBoundingClientRect();const op=cl(dr.top/(vh*.7));
  stage.style.opacity=op;vis=op>0.01;
@@ -561,7 +572,7 @@ function frame(now){if(!on)return;now=now||performance.now();
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const P=persp(fov,asp,.1,50);
  // à droite sur bureau, en haut sur mobile ; la feuille se rapproche pour être lisible
- const ox=mob?0:1.5*Math.min(1.25,asp/1.6),oy=mob?2.25-cm*1.2:-cm*.12,dist=mob?11-cm*2.6:7.4-cm*1.1;
+ const ox=mob?0:1.5*Math.min(1.25,asp/1.6),oy=mob?2.25-cm*.75-crev*.45:-crev*.12,dist=mob?11-crev*2.6:7.4-crev*1.1;
  const V=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,ox,oy,-dist,1]);
  gl.uniformMatrix4fv(uP,false,P);gl.uniformMatrix4fv(uV,false,V);
  gl.uniform1f(um,cm);gl.uniform1f(ut,t);gl.uniform1f(urev,crev);gl.uniform1f(us1,cs1);gl.uniform1f(us2,cs2);gl.uniform1f(ufly,cs2);gl.uniform2f(uoff,px,py);gl.uniform3f(ucam,-ox,-oy,dist);
