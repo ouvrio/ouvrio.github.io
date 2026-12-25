@@ -7,10 +7,17 @@ nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--ink)}.logo{f
 h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}h1{font-size:clamp(38px,6vw,62px);line-height:1.02;margin:36px 0 18px}h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:48px 0 12px}
 b,strong{font-weight:600}.lead{font-size:19px;color:var(--mut)}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}
 .box{border:1px solid rgba(224,176,131,.35);padding:22px 24px;background:linear-gradient(180deg,rgba(224,176,131,.1),rgba(255,255,255,.01));border-radius:20px;margin:36px 0}
-li{margin:6px 0}.src{font-size:14px;color:var(--mut)}a{color:var(--cu)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:60px}</style><script>(function(){var q=new URLSearchParams(location.search),r=q.get("ref")||q.get("utm_source");window.goatcounter={referrer:function(){return r||document.referrer}}})()</script><script data-goatcounter="https://ouvrio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+li{margin:6px 0}.src{font-size:14px;color:var(--mut)}.clause{border-left:3px solid var(--cu);padding-left:16px}#calc input,#calc select{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;max-width:100%}#calc label{display:block;margin:0 0 12px}#calc dl{margin:0}#calc dt{color:var(--mut);font-size:14px}#calc dd{margin:0 0 10px;font-weight:600}a{color:var(--cu)}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:60px}</style><script>(function(){var q=new URLSearchParams(location.search),r=q.get("ref")||q.get("utm_source");window.goatcounter={referrer:function(){return r||document.referrer}}})()</script><script data-goatcounter="https://ouvrio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav><a class="logo" href="../">Ouvrio</a><a href="../guides/">Guides</a><a class="cta" href="../devis-gratuit/">Essai gratuit</a></nav>
-<main><article><p class="src">Mis à jour le 22 décembre 2026</p><h1>Droit de rétractation sur un devis de travaux</h1>
+<main><article><p class="src">Mis à jour le 25 décembre 2026</p><h1>Droit de rétractation sur un devis de travaux</h1>
 <p class="lead">Vous faites signer un devis chez un particulier ? Dans la plupart des cas, il a 14 jours pour changer d'avis, vous devez le lui écrire, et vous ne pouvez rien encaisser pendant 7 jours.</p>
+<div class="box" id="calc"><b>Calculez vos dates</b>
+<label style="margin-top:12px">Date de signature chez le client<br><input type="date" id="cd"></label>
+<label>Le devis comprend<br><select id="ct"><option value="s">Uniquement une prestation (main-d'œuvre, service)</option><option value="b">Aussi la vente d'un bien (chaudière, fenêtres…)</option></select></label>
+<label id="clw" hidden>Date de réception du bien par le client<br><input type="date" id="cl"></label>
+<dl aria-live="polite"><dt>Premier paiement possible à partir du</dt><dd id="r1"></dd><dt>Le client peut se rétracter jusqu'au</dt><dd id="r2"></dd></dl>
+<p class="src" style="margin:0">Jours fériés nationaux pris en compte. Calcul indicatif, pour un devis qui contient l'information et le formulaire de rétractation. Il ne remplace pas un avis juridique.</p></div>
+<noscript><p>Le calcul des dates demande JavaScript. L'exemple plus bas montre comment compter à la main.</p></noscript>
 <h2>Quand la règle s'applique</h2>
 <table><tr><th>Situation</th><th>Rétractation de 14 jours</th><th>Aucun paiement pendant 7 jours</th></tr>
 <tr><td>Devis signé chez le client, en votre présence, même si c'est lui qui vous a appelé</td><td><b>Oui</b></td><td><b>Oui</b></td></tr>
@@ -33,7 +40,30 @@ li{margin:6px 0}.src{font-size:14px;color:var(--mut)}a{color:var(--cu)}footer{co
 <p>Le client doit vous le <b>demander expressément, par écrit</b>. S'il se rétracte ensuite, il vous paie la part déjà réalisée. Sans cette demande écrite, il ne vous doit rien, même si vous avez commencé. Attention aux 7 premiers jours : service-public.gouv.fr indique qu'aucune prestation ne doit être effectuée pendant cette période, hors urgence.</p>
 <h2>Quand le délai commence</h2>
 <p>Le lendemain de la signature pour une prestation de services. Si le contrat comprend la vente d'un bien, il part de la réception de ce bien. S'il se termine un samedi, un dimanche ou un jour férié, il va jusqu'au jour ouvrable suivant.</p>
+<h2>Exemple avec de vraies dates</h2>
+<p>Vous faites signer un devis de peinture chez Mme Durand le <b>lundi 4 janvier 2027</b>.</p>
+<ul><li>Le délai commence le lendemain, mardi 5 janvier.</li><li>L'acompte peut être payé à partir du <b>mardi 12 janvier</b>, le 8e jour après la signature.</li><li>Mme Durand peut se rétracter jusqu'au <b>lundi 18 janvier</b> inclus, le 14e jour.</li></ul>
+<p>Si elle avait signé le samedi 9 janvier, le 14e jour tomberait un samedi, le 23. Le délai irait alors jusqu'au <b>lundi 25 janvier</b>.</p>
+<h2>Les phrases à copier dans votre devis</h2>
+<p><b>Demande de commencer avant la fin du délai</b>, à faire écrire ou cocher par le client :</p>
+<p class="clause">« Je demande expressément que les travaux commencent avant la fin du délai de rétractation de 14 jours. Si je me rétracte ensuite, je paierai la part des travaux déjà réalisée. »</p>
+<p><b>Rétractation envoyée par le client.</b> Le formulaire n'est pas obligatoire pour lui : tout message clair suffit. Par exemple :</p>
+<p class="clause">« Je vous notifie ma rétractation du contrat correspondant au devis n° …, signé le …. Nom, adresse, date. »</p>
+<h2>Les 4 erreurs fréquentes</h2>
+<ul><li><b>Prendre le chèque d'acompte le jour de la signature.</b> Recevoir un paiement avant la fin des 7 jours est puni par la loi (article L242-7 du Code de la consommation).</li><li><b>Oublier le formulaire.</b> Le contrat doit le contenir, et son absence est aussi sanctionnée (article L242-6).</li><li><b>Penser que « c'est le client qui m'a appelé » suffit.</b> C'est le lieu de la signature qui compte, pas qui a téléphoné. Seule la réparation urgente, demandée par le client, fait exception.</li><li><b>Commander du sur-mesure trop tôt.</b> Un bien fabriqué aux mesures du client peut sortir du droit de rétractation, mais cela se discute dès qu'il y a de la pose. Le plus sûr est de commander après les 14 jours.</li></ul>
 <div class="box"><b>Une case à cocher, et c'est dans votre devis.</b> Dans le générateur gratuit, cochez « Client particulier » : le PDF contient l'information, le formulaire à détacher et l'acompte reporté au 8e jour. <a href="/devis-gratuit/?ref=guide-retractation">Faire mon devis</a></div>
 <p>Avec <a href="/pro/?ref=guide-retractation">Ouvrio Pro</a>, le client lit cette information avant de signer sur son téléphone, choisit s'il veut que les travaux commencent plus tôt, et voit la date à partir de laquelle l'acompte peut être payé. Voir aussi <a href="../acompte-devis-artisan/">acompte sur devis</a> et <a href="../signature-electronique-devis/">signature électronique d'un devis</a>.</p>
 <p class="src">Sources : <a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032221317/">Code de la consommation, articles L221-1, L221-3, L221-5, L221-7 à L221-10, L221-18 à L221-21, L221-25 et L221-28 (Légifrance)</a> · <a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032887060/">formulaire et information types, annexes aux articles R221-1 et R221-3</a> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F23224">service-public.gouv.fr</a>. Ce guide n'est pas un conseil juridique : pour un cas particulier, demandez à votre fédération ou à un juriste.</p>
-</article></main><footer>Ouvrio, devis et factures pour les artisans du bâtiment. Ces guides sont informatifs et ne remplacent pas l'avis de votre expert-comptable ou d'un juriste.</footer></body></html>
+</article></main><script>(function(){var $=function(i){return document.getElementById(i)},D=864e5,cd=$('cd'),cl=$('cl'),ct=$('ct');
+function utc(v){var a=v.split('-');return Date.UTC(+a[0],a[1]-1,+a[2])}
+function paques(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return Date.UTC(y,Math.floor(n/31)-1,n%31+1)}
+function ferie(t){var x=new Date(t),y=x.getUTCFullYear(),p=paques(y),j=(x.getUTCMonth()+1)+'-'+x.getUTCDate();return['1-1','5-1','5-8','7-14','8-15','11-1','11-11','12-25'].indexOf(j)>=0||[1,39,50].some(function(n){return t===p+n*D})}
+function ouvrable(t){for(;;){var j=new Date(t).getUTCDay();if(j&&j<6&&!ferie(t))return t;t+=D}}
+function txt(t){return new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+function go(){var b=ct.value==='b';$('clw').hidden=!b;if(!cd.value){$('r1').textContent=$('r2').textContent='Choisissez une date';return}
+var s=utc(cd.value);$('r1').textContent=txt(s+8*D);
+if(b&&!cl.value){$('r2').textContent='14 jours après la réception du bien';return}
+var d=b?Math.max(s,utc(cl.value)):s;$('r2').textContent=txt(ouvrable(d+14*D))+' inclus'}
+var n=new Date();cd.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+[cd,cl,ct].forEach(function(x){x.addEventListener('input',go);x.addEventListener('change',go)});go()})();
+</script><footer>Ouvrio, devis et factures pour les artisans du bâtiment. Ces guides sont informatifs et ne remplacent pas l'avis de votre expert-comptable ou d'un juriste.</footer></body></html>
