@@ -1,0 +1,167 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "publicationDate": {
+        "title": "Published",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "deadlineDate": {
+        "title": "Deadline",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "title": "Title",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "buyerName": {
+        "title": "Buyer",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "buyerCountry": {
+        "title": "Country",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mainCpv": {
+        "title": "CPV",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "estimatedValue": {
+        "title": "Estimated value",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "estimatedCurrency": {
+        "title": "Currency",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "awardedValue": {
+        "title": "Awarded value",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "winnerNames": {
+        "title": "Winners",
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "documentsUrl": {
+        "title": "Documents",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "noticeUrl": {
+        "title": "Notice",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "publicationDate",
+          "deadlineDate",
+          "title",
+          "buyerName",
+          "buyerCountry",
+          "mainCpv",
+          "estimatedValue",
+          "estimatedCurrency",
+          "awardedValue",
+          "winnerNames",
+          "documentsUrl",
+          "noticeUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publicationDate": {
+            "label": "Published",
+            "format": "date"
+          },
+          "deadlineDate": {
+            "label": "Deadline",
+            "format": "date"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "buyerName": {
+            "label": "Buyer",
+            "format": "text"
+          },
+          "buyerCountry": {
+            "label": "Country",
+            "format": "text"
+          },
+          "mainCpv": {
+            "label": "CPV",
+            "format": "text"
+          },
+          "estimatedValue": {
+            "label": "Estimated value",
+            "format": "number"
+          },
+          "estimatedCurrency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "awardedValue": {
+            "label": "Awarded value",
+            "format": "number"
+          },
+          "winnerNames": {
+            "label": "Winners",
+            "format": "array"
+          },
+          "documentsUrl": {
+            "label": "Documents",
+            "format": "link"
+          },
+          "noticeUrl": {
+            "label": "Notice",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

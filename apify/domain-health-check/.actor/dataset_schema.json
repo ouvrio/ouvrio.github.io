@@ -1,0 +1,143 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "title": "Domain",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "health": {
+        "title": "Health",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "criticalCount": {
+        "title": "Critical",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "warningCount": {
+        "title": "Warnings",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "registration": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "ssl": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "website": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "issues": {
+        "title": "Issues",
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "health",
+          "criticalCount",
+          "warningCount",
+          "registration.expiresAt",
+          "registration.registrar",
+          "ssl.validTo",
+          "email.spf.status",
+          "email.dmarc.policy",
+          "website.status",
+          "issues"
+        ],
+        "flatten": [
+          "registration",
+          "ssl",
+          "email",
+          "website"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "health": {
+            "label": "Health",
+            "format": "text"
+          },
+          "criticalCount": {
+            "label": "Critical",
+            "format": "number"
+          },
+          "warningCount": {
+            "label": "Warnings",
+            "format": "number"
+          },
+          "registration.expiresAt": {
+            "label": "Domain expires",
+            "format": "date"
+          },
+          "registration.registrar": {
+            "label": "Registrar",
+            "format": "text"
+          },
+          "ssl.validTo": {
+            "label": "SSL expires",
+            "format": "date"
+          },
+          "email.spf.status": {
+            "label": "SPF",
+            "format": "text"
+          },
+          "email.dmarc.policy": {
+            "label": "DMARC",
+            "format": "text"
+          },
+          "website.status": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "issues": {
+            "label": "Issues",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}

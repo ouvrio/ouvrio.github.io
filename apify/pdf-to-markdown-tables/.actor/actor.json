@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "pdf-to-markdown-tables",
+  "title": "PDF to Markdown with Tables",
+  "description": "Convert PDF links to clean Markdown for RAG and LLMs, and get every detected table as JSON rows. Handles two-column pages, headings, lists and repeated headers. $0.005 per PDF, scans are not charged.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096
+}

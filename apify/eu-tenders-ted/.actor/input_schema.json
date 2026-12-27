@@ -1,0 +1,154 @@
+{
+  "title": "EU Tenders Monitor (TED)",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "A notice matches if it contains at least one of them. Leave empty for all.",
+      "editor": "stringList",
+      "prefill": [
+        "cloud"
+      ]
+    },
+    "buyerCountries": {
+      "title": "Buyer countries",
+      "type": "array",
+      "description": "Two or three-letter codes: FR or FRA, DE or DEU, ES or ESP... Empty for all.",
+      "editor": "stringList",
+      "prefill": [
+        "FR",
+        "DE"
+      ]
+    },
+    "cpvCodes": {
+      "title": "CPV codes",
+      "type": "array",
+      "description": "Full codes or the first digits: 72 for all IT services, 45 for all construction works.",
+      "editor": "stringList"
+    },
+    "noticeTypes": {
+      "title": "Notice stage",
+      "type": "array",
+      "description": "competition = open tenders, result = awarded contracts, planning = early announcements.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "competition",
+          "result",
+          "planning"
+        ],
+        "enumTitles": [
+          "Open tenders",
+          "Awarded contracts",
+          "Early announcements"
+        ]
+      },
+      "default": [
+        "competition"
+      ]
+    },
+    "publishedWithinDays": {
+      "title": "Published in the last (days)",
+      "type": "integer",
+      "description": "Ignored if \"Published from\" is set.",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "publishedFrom": {
+      "title": "Published from",
+      "type": "string",
+      "description": "Date, for example 2027-01-01.",
+      "editor": "datepicker"
+    },
+    "publishedTo": {
+      "title": "Published to",
+      "type": "string",
+      "description": "Date, for example 2027-01-31.",
+      "editor": "datepicker"
+    },
+    "deadlineAfter": {
+      "title": "Deadline on or after",
+      "type": "string",
+      "description": "Keeps only notices you still have time to answer.",
+      "editor": "datepicker"
+    },
+    "onlyNew": {
+      "title": "Only new notices",
+      "type": "boolean",
+      "description": "Skips notices already delivered by an earlier run of the same search. Turn it on for scheduled runs.",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Maximum notices",
+      "type": "integer",
+      "description": "The run stops at this number.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "language": {
+      "title": "Preferred language",
+      "type": "string",
+      "description": "Used when the notice has a translation, else the original text is returned.",
+      "editor": "select",
+      "default": "eng",
+      "enum": [
+        "eng",
+        "fra",
+        "deu",
+        "spa",
+        "ita",
+        "nld",
+        "pol",
+        "por",
+        "ron",
+        "swe",
+        "dan",
+        "fin",
+        "ell",
+        "ces",
+        "hun",
+        "bul",
+        "hrv",
+        "slk",
+        "slv",
+        "lit",
+        "lav",
+        "est",
+        "mlt",
+        "gle"
+      ],
+      "enumTitles": [
+        "English",
+        "French",
+        "German",
+        "Spanish",
+        "Italian",
+        "Dutch",
+        "Polish",
+        "Portuguese",
+        "Romanian",
+        "Swedish",
+        "Danish",
+        "Finnish",
+        "Greek",
+        "Czech",
+        "Hungarian",
+        "Bulgarian",
+        "Croatian",
+        "Slovak",
+        "Slovenian",
+        "Lithuanian",
+        "Latvian",
+        "Estonian",
+        "Maltese",
+        "Irish"
+      ]
+    }
+  },
+  "required": []
+}
