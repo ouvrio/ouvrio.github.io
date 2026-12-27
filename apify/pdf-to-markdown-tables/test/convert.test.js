@@ -32,7 +32,7 @@ test('financial table: currency signs, brackets and spanning header', () => {
         ...at(652, ['Consumer products', 50], ['1,572', 220], ['1,526', 300], ['3.0', 385], ['(23.0', 470], [')', 495]),
     ]);
     assert.deepEqual(rows.slice(-3), [
-        ['Industrial products', '$ 5,686', '$ 4,862', '16.9%', '8.8%'],
+        ['Industrial products', '$ 5,686', '$ 4,862', '16.9 %', '8.8 %'],
         ['Building products', '4,187', '4,789', '(12.6)', '41.3'],
         ['Consumer products', '1,572', '1,526', '3.0', '(23.0)'],
     ]);

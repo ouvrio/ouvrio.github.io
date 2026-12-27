@@ -44,7 +44,7 @@ function rowsToLines(rows) {
             const tail = c && TAIL.test(w.s) && /\d\)?\s*$/.test(c.s) && gap < r.h * 1.5;
             const sign = c && CURRENCY.test(w.s) && !/^[\s\p{Sc}(]*$/u.test(c.s) && gap > r.h * 0.4;
             if (amount || tail || (c && gap < r.h * 0.95 && !sign)) {
-                c.s += (!(tail && (w.s.includes(')') || gap >= r.h * 0.95)) && gap > r.h * 0.12 && !/\s$/.test(c.s) && !/^\s/.test(w.s) ? ' ' : '') + w.s;
+                c.s += (!(tail && w.s.includes(')')) && gap > r.h * 0.12 && !/\s$/.test(c.s) && !/^\s/.test(w.s) ? ' ' : '') + w.s;
                 c.x2 = Math.max(c.x2, w.x + w.w);
             } else cells.push({ s: w.s, x: w.x, x2: w.x + w.w });
         }
