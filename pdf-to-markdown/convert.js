@@ -28,6 +28,11 @@ function toRows(words) {
     return rows;
 }
 
+// In financial tables the currency sign sits far left of its amount, and ")" or "%" may sit apart on the right.
+const CURRENCY = /^\s*(US|C|A|HK)?[$€£¥₹]\s*$/;
+const TAIL = /^\s*(\)|%|\)\s*%)\s*$/;
+const NUMERIC = /^[$€£¥₹(+\u2212-]*\s*\(?\d[\d.,\s]*\)?\s*%?\)?$/;
+
 /** Rows -> lines, each split into cells at wide horizontal gaps. */
 function rowsToLines(rows) {
     return rows.map((r) => {
@@ -35,12 +40,15 @@ function rowsToLines(rows) {
         for (const w of r.words) {
             const c = cells.at(-1);
             const gap = c ? w.x - c.x2 : 0;
-            if (c && gap < r.h * 0.95) {
-                c.s += (gap > r.h * 0.12 && !/\s$/.test(c.s) && !/^\s/.test(w.s) ? ' ' : '') + w.s;
+            const amount = c && CURRENCY.test(c.s) && /^\s*[\d(\u2212\u2014-]/.test(w.s) && gap < r.h * 9;
+            const tail = c && TAIL.test(w.s) && /\d\)?\s*$/.test(c.s) && gap < r.h * 1.5;
+            const sign = c && CURRENCY.test(w.s) && !/^[\s\p{Sc}(]*$/u.test(c.s) && gap > r.h * 0.4;
+            if (amount || tail || (c && gap < r.h * 0.95 && !sign)) {
+                c.s += (!(tail && w.s.includes(')')) && gap > r.h * 0.12 && !/\s$/.test(c.s) && !/^\s/.test(w.s) ? ' ' : '') + w.s;
                 c.x2 = Math.max(c.x2, w.x + w.w);
             } else cells.push({ s: w.s, x: w.x, x2: w.x + w.w });
         }
-        for (const c of cells) c.s = c.s.replace(/\s+/g, ' ').trim();
+        for (const c of cells) c.s = c.s.replace(/(\s?\.){5,}/g, ' ').replace(/\s+/g, ' ').trim();
         return { y: r.y, h: r.h, font: r.words.every((w) => w.f === r.words[0].f) ? r.words[0].f : null, cells, s: cells.map((c) => c.s).join(' ') };
     });
 }
@@ -98,7 +106,11 @@ export function toLines(items) {
 
 /** Column intervals shared by a run of lines. */
 function columnsOf(run) {
-    const spans = run.flatMap((l) => l.cells.map((c) => [c.x, c.x2])).sort((a, b) => a[0] - b[0]);
+    // A header set across several columns must not glue them together.
+    const across = (c, line) => run.some((l) => l.cells.length > line.cells.length && l.cells.filter((o) => o.x2 > c.x + 1 && o.x < c.x2 - 1).length > 1);
+    const all = run.flatMap((l) => l.cells);
+    const own = run.flatMap((l) => l.cells.filter((c) => !across(c, l)));
+    const spans = (own.length ? own : all).map((c) => [c.x, c.x2]).sort((a, b) => a[0] - b[0]);
     const cols = [];
     for (const [a, b] of spans) {
         const last = cols.at(-1);
@@ -135,7 +147,8 @@ function joinWrapped(rows, run) {
     const rowGap = Math.max(...gaps);
     const out = [rows[0]];
     for (let k = 1; k < rows.length; k++) {
-        const wrapped = gaps[k - 1] < rowGap * 0.8 && gaps[k - 1] < run[k].h * 1.45 && rows[k].filter(Boolean).length < rows[k].length;
+        const wrapped = gaps[k - 1] < rowGap * 0.8 && gaps[k - 1] < run[k].h * 1.45 && rows[k].filter(Boolean).length < rows[k].length
+            && !rows[k].some((c, n) => NUMERIC.test(c) && /\d\s*[)%]*$/.test(out.at(-1)[n]));
         if (wrapped) rows[k].forEach((c, n) => { if (c) out.at(-1)[n] += (out.at(-1)[n] ? ' ' : '') + c; });
         else out.push(rows[k]);
     }
@@ -166,7 +179,8 @@ export function toBlocks(lines) {
             const rows = run.map((l) => {
                 const row = cols.map(() => '');
                 for (const c of l.cells) {
-                    const k = cols.findIndex(([a, b]) => c.x >= a - 1 && c.x <= b + 1);
+                    let k = cols.findIndex(([a, b]) => c.x2 >= a - 1 && c.x <= b + 1);
+                if (k < 0) k = cols.reduce((m, [a], n) => (Math.abs(a - c.x) < Math.abs(cols[m][0] - c.x) ? n : m), 0);
                     row[k] += (row[k] ? ' ' : '') + c.s;
                 }
                 return row;
