@@ -84,9 +84,14 @@ async function registration(domain) {
     return { source: 'not-found' };
 }
 
-function certificate(host, ip) {
+async function certificate(host, ip) {
+    const first = await readCertificate(host, ip);
+    // Some old servers drop a TLS 1.3 hello instead of negotiating: try again with TLS 1.2.
+    return first.problem === 'ECONNRESET' ? readCertificate(host, ip, { maxVersion: 'TLSv1.2' }) : first;
+}
+function readCertificate(host, ip, options = {}) {
     return new Promise((resolve) => {
-        const s = tls.connect({ host: ip, port: 443, servername: host, rejectUnauthorized: false, timeout: TIMEOUT }, () => {
+        const s = tls.connect({ host: ip, port: 443, servername: host, rejectUnauthorized: false, timeout: TIMEOUT, ...options }, () => {
             const c = s.getPeerCertificate();
             const out = c?.valid_to ? {
                 valid: s.authorized, problem: s.authorized ? null : String(s.authorizationError?.code ?? s.authorizationError),
@@ -140,10 +145,17 @@ export function findIssues(r, now = new Date()) {
     if (r.ssl) {
         const c = daysTo(r.ssl.validTo, now);
         if (c !== null && c < 0) add('critical', 'ssl-expired', `The SSL certificate expired ${-c} days ago.`);
+        else if (c === null) add('critical', 'https-failed', `No HTTPS connection (${r.ssl.problem}).`);
         else if (!r.ssl.valid) add('critical', 'ssl-invalid', `HTTPS certificate problem: ${r.ssl.problem}.`);
         else if (c <= 14) add('warning', 'ssl-expiring', `The SSL certificate expires in ${c} days.`);
     }
-    if (r.website && !r.website.ok) add('critical', 'website-down', r.website.status ? `The website answers HTTP ${r.website.status}.` : `The website does not answer (${r.website.problem}).`);
+    if (r.website && !r.website.ok) {
+        const { status, problem } = r.website;
+        // Firewalls often answer these codes to robots while visitors see the site.
+        if ([401, 403, 429, 451].includes(status)) add('info', 'website-protected', `The website refuses automated checks (HTTP ${status}).`);
+        else if (status) add('critical', 'website-down', `The website answers HTTP ${status}.`);
+        else if (!r.ssl || r.ssl.valid) add('critical', 'website-down', `The website does not answer (${problem}).`);
+    }
     if (r.httpToHttps === false) add('warning', 'no-https-redirect', 'http:// does not redirect to https://.');
     const mail = r.dns.mx?.length > 0;
     if (r.email.spf.status === 'missing') add(mail ? 'warning' : 'info', 'spf-missing', 'No SPF record: other servers can more easily send mail as this domain.');
