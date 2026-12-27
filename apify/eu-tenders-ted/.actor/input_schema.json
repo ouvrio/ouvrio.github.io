@@ -6,21 +6,14 @@
     "keywords": {
       "title": "Keywords",
       "type": "array",
-      "description": "A notice matches if it contains at least one of them. Leave empty for all.",
-      "editor": "stringList",
-      "prefill": [
-        "cloud"
-      ]
+      "description": "For example: cloud, cybersecurity. A notice matches if it contains at least one of them. Leave empty for all.",
+      "editor": "stringList"
     },
     "buyerCountries": {
       "title": "Buyer countries",
       "type": "array",
       "description": "Two or three-letter codes: FR or FRA, DE or DEU, ES or ESP... Empty for all.",
-      "editor": "stringList",
-      "prefill": [
-        "FR",
-        "DE"
-      ]
+      "editor": "stringList"
     },
     "cpvCodes": {
       "title": "CPV codes",
