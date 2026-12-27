@@ -20,3 +20,7 @@ test('hidden amounts are empty, lots are summed, earliest deadline wins', () => 
     const c = flatten({ 'publication-number': '2-2026', 'form-type': 'competition', 'total-value': 160000, 'total-value-cur': ['EUR'], 'deadline-receipt-tender-date-lot': ['2027-02-01+01:00', '2027-01-26+01:00'], 'deadline-receipt-tender-time-lot': ['16:00:00+01:00', '12:00:00+01:00'] });
     assert.deepEqual([c.estimatedValue, c.estimatedCurrency, c.awardedValue, c.deadlineDate, c.deadlineTime], [160000, 'EUR', null, '2027-01-26', '12:00:00+01:00']);
 });
+test('restricted procedures use the request deadline', () => {
+    const r = flatten({ 'publication-number': '3-2026', 'deadline-receipt-request-date-lot': ['2027-01-20+01:00'] });
+    assert.deepEqual([r.deadlineDate, r.deadlineFor], ['2027-01-20', 'request-to-participate']);
+});

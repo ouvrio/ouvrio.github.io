@@ -5,7 +5,7 @@ Search public tenders from **TED**, the official journal of EU public procuremen
 ## What you get
 
 - Title, description, buyer, city and country
-- **Deadline** (the earliest one when there are several lots) and publication date
+- **Deadline** (the earliest one when there are several lots) and publication date. `deadlineFor` says if it is for the tender or for the request to participate
 - Estimated value, CPV codes, places of performance
 - Links to the tender documents, the submission page, the notice and its PDF
 - For awarded contracts: winners and awarded value

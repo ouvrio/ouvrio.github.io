@@ -1,5 +1,5 @@
 // Query building and flattening for the official TED Search API (api.ted.europa.eu/v3).
-export const FIELDS = ['publication-number', 'notice-title', 'title-proc', 'description-proc', 'buyer-name', 'buyer-country', 'buyer-city', 'notice-type', 'form-type', 'procedure-type', 'contract-nature', 'publication-date', 'deadline-receipt-tender-date-lot', 'deadline-receipt-tender-time-lot', 'classification-cpv', 'main-classification-proc', 'place-of-performance-country-lot', 'place-of-performance-subdiv-lot', 'estimated-value-proc', 'estimated-value-cur-proc', 'estimated-value-lot', 'estimated-value-cur-lot', 'total-value', 'total-value-cur', 'winner-name', 'winner-country', 'submission-url-lot', 'document-url-lot', 'official-language', 'procedure-identifier'];
+export const FIELDS = ['publication-number', 'notice-title', 'title-proc', 'description-proc', 'buyer-name', 'buyer-country', 'buyer-city', 'notice-type', 'form-type', 'procedure-type', 'contract-nature', 'publication-date', 'deadline-receipt-tender-date-lot', 'deadline-receipt-tender-time-lot', 'deadline-receipt-request-date-lot', 'classification-cpv', 'main-classification-proc', 'place-of-performance-country-lot', 'place-of-performance-subdiv-lot', 'estimated-value-proc', 'estimated-value-cur-proc', 'estimated-value-lot', 'estimated-value-cur-lot', 'total-value', 'total-value-cur', 'winner-name', 'winner-country', 'submission-url-lot', 'document-url-lot', 'official-language', 'procedure-identifier'];
 
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 const date = (s, name) => { const m = /^(\d{4})-?(\d{2})-?(\d{2})/.exec(s); if (!m) throw new Error(`${name} must look like 2027-01-31`); return m.slice(1).join(''); };
@@ -45,6 +45,8 @@ export function flatten(n, language = 'eng') {
     const times = Array.isArray(n['deadline-receipt-tender-time-lot']) ? n['deadline-receipt-tender-time-lot'] : [];
     const raw = Array.isArray(n['deadline-receipt-tender-date-lot']) ? n['deadline-receipt-tender-date-lot'] : [];
     const firstIdx = deadlines.length ? raw.findIndex((d) => day(d) === deadlines[0].d) : -1;
+    // Restricted procedures first ask for a request to participate, with its own deadline.
+    const requests = uniq(n['deadline-receipt-request-date-lot']).map(day).sort();
     const lots = (Array.isArray(n['estimated-value-lot']) ? n['estimated-value-lot'] : []).map(Number).filter((x) => x > 1);
     const lotCur = uniq(n['estimated-value-cur-lot']);
     let estimatedValue = money(n['estimated-value-proc']); let estimatedCurrency = estimatedValue ? cur(n['estimated-value-cur-proc']) : null;
@@ -67,7 +69,8 @@ export function flatten(n, language = 'eng') {
         procedureType: n['procedure-type'] ?? null,
         contractNature: uniq(n['contract-nature']),
         publicationDate: day(n['publication-date']),
-        deadlineDate: deadlines[0]?.d ?? null,
+        deadlineDate: deadlines[0]?.d ?? requests[0] ?? null,
+        deadlineFor: deadlines.length ? 'tender' : requests.length ? 'request-to-participate' : null,
         deadlineTime: firstIdx >= 0 && times[firstIdx] ? String(times[firstIdx]) : null,
         mainCpv: uniq(n['main-classification-proc'])[0] ?? uniq(n['classification-cpv'])[0] ?? null,
         cpvCodes: uniq(n['classification-cpv']),

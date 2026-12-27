@@ -86,6 +86,13 @@
           "string",
           "null"
         ]
+      },
+      "noticeTitle": {
+        "title": "Notice",
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "additionalProperties": true
@@ -97,7 +104,7 @@
         "fields": [
           "publicationDate",
           "deadlineDate",
-          "title",
+          "noticeTitle",
           "buyerName",
           "buyerCountry",
           "mainCpv",
@@ -114,13 +121,13 @@
         "properties": {
           "publicationDate": {
             "label": "Published",
-            "format": "date"
+            "format": "text"
           },
           "deadlineDate": {
             "label": "Deadline",
-            "format": "date"
+            "format": "text"
           },
-          "title": {
+          "noticeTitle": {
             "label": "Title",
             "format": "text"
           },
