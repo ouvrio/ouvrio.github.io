@@ -1,0 +1,40 @@
+{
+  "title": "Bulk Domain Health Check",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "description": "One per line. Links are accepted, only the domain is kept.",
+      "editor": "stringList",
+      "prefill": [
+        "apify.com",
+        "wikipedia.org"
+      ]
+    },
+    "checkRegistration": {
+      "title": "Check registration",
+      "type": "boolean",
+      "description": "Registrar, creation and expiry dates, from the official registry (RDAP). Some country registries do not publish them.",
+      "default": true
+    },
+    "checkWebsite": {
+      "title": "Check website and SSL",
+      "type": "boolean",
+      "description": "Certificate, redirects, status and security headers.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Domains checked at the same time",
+      "type": "integer",
+      "description": "Lower it if a registry limits your requests.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 30
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

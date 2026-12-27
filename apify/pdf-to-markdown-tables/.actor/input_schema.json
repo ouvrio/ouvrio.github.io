@@ -1,0 +1,54 @@
+{
+  "title": "PDF to Markdown with Tables",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "pdfUrls": {
+      "title": "PDF links",
+      "type": "array",
+      "description": "Direct links to PDF files (up to 50 MB each).",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://raw.githubusercontent.com/mozilla/pdf.js/master/web/compressed.tracemonkey-pldi-09.pdf"
+        }
+      ]
+    },
+    "extractTables": {
+      "title": "Return tables as JSON",
+      "type": "boolean",
+      "description": "Adds a \"tables\" list: page number and rows of cells.",
+      "default": true
+    },
+    "splitByPage": {
+      "title": "Return Markdown page by page",
+      "type": "boolean",
+      "description": "Adds a \"pages\" list, useful to cite page numbers.",
+      "default": false
+    },
+    "removeHeadersFooters": {
+      "title": "Remove repeated headers and footers",
+      "type": "boolean",
+      "description": "Drops page numbers and lines repeated on most pages.",
+      "default": true
+    },
+    "maxPagesPerPdf": {
+      "title": "Maximum pages per PDF",
+      "type": "integer",
+      "description": "Pages after this number are ignored.",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "password": {
+      "title": "PDF password",
+      "type": "string",
+      "description": "Only for protected PDFs you are allowed to open. Used for every link in the run.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "pdfUrls"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "title": "PDF link",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fileName": {
+        "title": "File",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "title": "Status",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pageCount": {
+        "title": "Pages",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "pagesConverted": {
+        "title": "Pages converted",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "scannedPages": {
+        "title": "Scanned pages",
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "title": {
+        "title": "Title",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "markdown": {
+        "title": "Markdown",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tables": {
+        "title": "Tables",
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "error": {
+        "title": "Error",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "fileName",
+          "status",
+          "pageCount",
+          "pagesConverted",
+          "scannedPages",
+          "title",
+          "markdown",
+          "tables",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "PDF link",
+            "format": "link"
+          },
+          "fileName": {
+            "label": "File",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "pageCount": {
+            "label": "Pages",
+            "format": "number"
+          },
+          "pagesConverted": {
+            "label": "Pages converted",
+            "format": "number"
+          },
+          "scannedPages": {
+            "label": "Scanned pages",
+            "format": "array"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          },
+          "tables": {
+            "label": "Tables",
+            "format": "array"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
