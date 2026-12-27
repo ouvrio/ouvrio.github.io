@@ -1,6 +1,12 @@
-# PDF to Markdown with Tables
+# PDF Text Extractor: PDF to Markdown and Tables
 
-Give it PDF links. Get clean Markdown, ready for RAG, LLM prompts or a CMS, plus every detected table as JSON rows.
+This PDF text extractor turns PDF links into clean Markdown, ready for RAG, LLM prompts or a CMS, and returns every detected table as JSON rows.
+
+## What people use it for
+
+- **PDF to Markdown** for RAG pipelines and LLM prompts
+- **Extract tables from PDF** to JSON, then to Excel or Google Sheets
+- **PDF to text** in bulk, page by page, to index or search reports and papers
 
 ## What you get
 
