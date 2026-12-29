@@ -36,7 +36,7 @@ async function worker() {
         if (boards % 25 === 0) await Actor.setStatusMessage(`${boards} career pages read, ${found.length} matching jobs`);
     }
 }
-await Promise.all(Array.from({ length: Math.min(12, targets.length) }, worker));
+await Promise.all(Array.from({ length: Math.min(24, targets.length) }, worker));
 // Long lists are cut into short log lines. Misses of the built-in list do not matter to the user.
 const lines = (title, a) => { for (let i = 0; i < a.length; i += 12) log.info(`${title}: ${a.slice(i, i + 12).join(', ')}`); };
 if (asked.length) { lines('Read', hits); lines('No open job or no public board', missing); }

@@ -6,4 +6,6 @@ const L = {
     smartrecruiters: `BoschGroup Visa ServiceNow Ubisoft2 Devoteam Experian Wise PublicisGroupe McDonaldsCorporation Equinox Sodexo AbbVie DeliveryHero WesternDigital Freshworks NBCUniversal3 Eurofins CERN AveryDennison Dominos Canva Version1 Square Colliers Biogen Endava SGS AUTO1Group believe fiverr gong`,
     recruitee: `bunq hotjar channable sendcloud catawiki effectory usabilla studocu tiqets`,
 };
-export const COMPANIES = Object.entries(L).flatMap(([ats, s]) => s.trim().split(/\s+/).map((id) => ({ ats, id })));
+const groups = Object.entries(L).map(([ats, s]) => s.trim().split(/\s+/).map((id) => ({ ats, id })));
+// Mixed order, so that the requests are spread over the hiring systems.
+export const COMPANIES = groups.flatMap((g) => g.map((c, i) => ({ c, at: i / g.length }))).sort((a, b) => a.at - b.at).map((x) => x.c);
