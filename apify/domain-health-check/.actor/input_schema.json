@@ -1,40 +1,57 @@
 {
-  "title": "Bulk Domain Health Check",
+  "title": "Bulk Domain Availability Checker: RDAP, WHOIS & Expiry",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "domains": {
-      "title": "Domains",
+      "title": "Domains or links",
       "type": "array",
-      "description": "One per line. Links are accepted, only the domain is kept.",
+      "description": "One per line. Links are cut down to the domain. A bare word such as mybrand is tried with every ending below.",
       "editor": "stringList",
       "prefill": [
-        "apify.com",
-        "wikipedia.org"
+        "wikipedia.org",
+        "my-new-brand-2027.com"
       ]
     },
-    "checkRegistration": {
-      "title": "Check registration",
-      "type": "boolean",
-      "description": "Registrar, creation and expiry dates, from the official registry (RDAP). Some country registries do not publish them.",
-      "default": true
+    "names": {
+      "title": "Names to try with every ending",
+      "type": "array",
+      "description": "One name per line, without the ending. Example: mybrand.",
+      "editor": "stringList"
     },
-    "checkWebsite": {
-      "title": "Check website and SSL",
+    "tlds": {
+      "title": "Endings",
+      "type": "array",
+      "description": "Used for names only. Empty = com, net, org, io, ai, co, app, dev. Any official ending works, also co.uk or com.br.",
+      "editor": "stringList"
+    },
+    "onlyAvailable": {
+      "title": "Hide registered domains",
       "type": "boolean",
-      "description": "Certificate, redirects, status and security headers.",
-      "default": true
+      "description": "Keep only the names that look free. Registered names are still checked and charged.",
+      "default": false
+    },
+    "expiringWithinDays": {
+      "title": "Flag domains expiring within (days)",
+      "type": "integer",
+      "description": "Sets expiringSoon to true when the registration ends within this many days.",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "checkHealth": {
+      "title": "Also check DNS, SSL, email protection and website",
+      "type": "boolean",
+      "description": "For registered domains: certificate expiry, SPF, DMARC, redirects, security headers and a list of problems. Same price, slower.",
+      "default": false
     },
     "maxConcurrency": {
       "title": "Domains checked at the same time",
       "type": "integer",
-      "description": "Lower it if a registry limits your requests.",
-      "default": 10,
+      "description": "Lower it if many answers come back unknown.",
+      "default": 20,
       "minimum": 1,
-      "maximum": 30
+      "maximum": 50
     }
-  },
-  "required": [
-    "domains"
-  ]
+  }
 }

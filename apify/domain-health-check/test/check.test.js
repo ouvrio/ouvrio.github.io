@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { buildList, decide } from '../src/availability.js';
 import { cleanDomain, findIssues, isPublicIp, parseDmarc, parseRdap, parseSpf } from '../src/check.js';
 
 test('domain names', () => {
@@ -30,4 +31,14 @@ test('a firewall answer is not a site down, a broken certificate is reported onc
     const codes = (ssl, website) => findIssues({ ...base, ssl, website }).map((i) => i.code);
     assert.deepEqual(codes({ valid: true, validTo: '2099-01-01' }, { ok: false, status: 403 }), ['website-protected']);
     assert.deepEqual(codes({ valid: false, problem: 'ECONNRESET' }, { ok: false, problem: 'ECONNRESET' }), ['https-failed']);
+});
+test('list: links, bare names and endings become unique registrable domains', () => {
+    const { list, invalid } = buildList({ domains: ['https://www.blog.example.co.uk/x', 'EXAMPLE.co.uk', 'acme', 'foo.notatld', '10.0.0.1'], names: ['My Shop'], tlds: ['.com', 'io'] });
+    assert.deepEqual(list.map((d) => d.domain), ['example.co.uk', 'myshop.com', 'myshop.io', 'acme.com', 'acme.io']);
+    assert.deepEqual(invalid, ['foo.notatld', '10.0.0.1']);
+});
+test('only the registry can say available', () => {
+    const s = (r, d) => decide(r, d).status;
+    assert.deepEqual([s('free', 'nxdomain'), s('free', ['ns1']), s('none', 'nxdomain'), s('failed', ['ns1']), s('failed', null), s('registered', 'nxdomain')],
+        ['available', 'registered', 'likely_available', 'registered', 'unknown', 'registered']);
 });
