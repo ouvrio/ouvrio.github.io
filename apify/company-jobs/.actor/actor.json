@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "company-jobs",
+  "title": "Company Career Page Jobs: Greenhouse, Lever, Ashby",
+  "description": "Fresh job openings straight from company career pages: Greenhouse, Lever, Ashby, SmartRecruiters and Recruitee. Search hundreds of tech companies by keyword, or paste career page links. Salary, remote, location, posting date. $2 per 1,000 jobs.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096
+}

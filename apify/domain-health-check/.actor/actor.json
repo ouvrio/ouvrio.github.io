@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "domain-health-check",
-  "title": "Bulk Domain Health Check",
-  "description": "Check many domains at once: expiry date, registrar, DNS, SSL certificate, SPF, DMARC, redirects and security headers. Returns a clear list of problems sorted by severity. No personal WHOIS data. $0.002 per domain.",
+  "title": "Bulk Domain Availability Checker: RDAP, WHOIS & Expiry",
+  "description": "Paste domains, or names to try with .com, .io, .ai and more. Get available or registered from the official registry, with registrar, creation and expiry dates. Optional SSL, SPF and DMARC check. $1 per 1,000 domains, unclear answers are free.",
   "version": "1.0",
   "buildTag": "latest",
   "input": "./input_schema.json",

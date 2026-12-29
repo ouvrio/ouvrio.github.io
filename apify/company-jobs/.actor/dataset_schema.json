@@ -1,0 +1,221 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "company": {
+        "title": "Company",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "locations": {
+        "title": "Locations",
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "country": {
+        "title": "Country",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "remote": {
+        "title": "Remote",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "workplaceType": {
+        "title": "Workplace",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "department": {
+        "title": "Department",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "employmentType": {
+        "title": "Type",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "salaryMin": {
+        "title": "Salary min",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "salaryMax": {
+        "title": "Salary max",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "salaryCurrency": {
+        "title": "Currency",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "salaryInterval": {
+        "title": "Per",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "postedAt": {
+        "title": "Posted",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updatedAt": {
+        "title": "Updated",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "title": "Job link",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "applyUrl": {
+        "title": "Apply link",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "title": "Description",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "source": {
+        "title": "Source",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "jobId": {
+        "title": "Job id",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scrapedAt": {
+        "title": "Read at",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "location": {
+        "title": "Location",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All locations in one text"
+      }
+    },
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Jobs",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "location",
+          "remote",
+          "salaryMin",
+          "salaryMax",
+          "salaryCurrency",
+          "postedAt",
+          "url",
+          "source"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "remote": {
+            "label": "Remote",
+            "format": "boolean"
+          },
+          "salaryMin": {
+            "label": "Salary min",
+            "format": "number"
+          },
+          "salaryMax": {
+            "label": "Salary max",
+            "format": "number"
+          },
+          "salaryCurrency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "postedAt": {
+            "label": "Posted",
+            "format": "date"
+          },
+          "url": {
+            "label": "Job link",
+            "format": "link"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

@@ -60,12 +60,17 @@ export function parseRdap(j) {
 }
 
 let bootstrap;
-async function rdapBase(tld) {
+// Official registry services that work but are missing from the IANA list.
+const EXTRA = {
+    ...Object.fromEntries(['io', 'ai', 'sh', 'ac', 'me'].map((t) => [t, 'https://rdap.identitydigital.services/rdap/'])),
+    de: 'https://rdap.denic.de/', ch: 'https://rdap.nic.ch/', li: 'https://rdap.nic.li/', us: 'https://rdap.nic.us/', co: 'https://rdap.nic.co/',
+};
+export async function rdapBase(tld) {
     bootstrap ??= fetch('https://data.iana.org/rdap/dns.json', { signal: AbortSignal.timeout(TIMEOUT) })
         .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
         .then((j) => new Map(j.services.flatMap(([tlds, urls]) => tlds.map((t) => [t, urls.find((u) => u.startsWith('https')) ?? urls[0]]))))
         .catch((e) => { bootstrap = undefined; throw e; });
-    return (await bootstrap).get(tld);
+    return (await bootstrap).get(tld) ?? EXTRA[tld];
 }
 async function registration(domain) {
     const labels = domain.split('.');
@@ -170,10 +175,10 @@ export function findIssues(r, now = new Date()) {
     return out.sort((a, b) => rank[a.severity] - rank[b.severity]);
 }
 
-export async function checkDomain(domain, { website: web = true, registration: reg = true } = {}, now = new Date()) {
+export async function checkDomain(domain, { website: web = true, registration: reg = true } = {}, now = new Date(), known = null) {
     const [a, aaaa, mx, ns, txt, dmarcTxt, caa, regInfo] = await Promise.all([
         q(domain, 'A'), q(domain, 'AAAA'), q(domain, 'MX'), q(domain, 'NS'), q(domain, 'TXT'), q(`_dmarc.${domain}`, 'TXT'), q(domain, 'CAA'),
-        reg ? registration(domain) : { source: 'skipped' },
+        reg ? registration(domain) : known ? { source: known.source, expiresAt: known.expiresAt } : { source: 'skipped' },
     ]);
     if (a === null && ns === null && mx === null) throw new Error('DNS servers did not answer');
     const registeredDomain = regInfo.registeredDomain ?? domain;

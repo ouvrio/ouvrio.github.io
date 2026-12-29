@@ -10,48 +10,117 @@
           "null"
         ]
       },
-      "health": {
-        "title": "Health",
+      "name": {
+        "title": "Name",
         "type": [
           "string",
           "null"
         ]
       },
-      "criticalCount": {
-        "title": "Critical",
+      "tld": {
+        "title": "Ending",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "title": "Status",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "registered, available, likely_available, unknown or invalid"
+      },
+      "available": {
+        "title": "Available",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "source": {
+        "title": "Source",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "registry or dns"
+      },
+      "registrar": {
+        "title": "Registrar",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "title": "Created",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "expiresAt": {
+        "title": "Expires",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "daysToExpiry": {
+        "title": "Days to expiry",
         "type": [
           "integer",
           "null"
         ]
       },
-      "warningCount": {
-        "title": "Warnings",
+      "expiringSoon": {
+        "title": "Expiring soon",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "ageYears": {
+        "title": "Age in years",
         "type": [
           "integer",
           "null"
         ]
       },
-      "registration": {
+      "nameservers": {
+        "title": "Name servers",
         "type": [
-          "object",
+          "array",
           "null"
         ]
       },
-      "ssl": {
+      "registryStatus": {
+        "title": "Registry status",
         "type": [
-          "object",
+          "array",
           "null"
         ]
       },
-      "email": {
+      "note": {
+        "title": "Note",
         "type": [
-          "object",
+          "string",
           "null"
         ]
       },
-      "website": {
+      "checkedAt": {
+        "title": "Checked",
         "type": [
-          "object",
+          "string",
+          "null"
+        ]
+      },
+      "health": {
+        "title": "Health",
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -61,21 +130,96 @@
           "array",
           "null"
         ]
+      },
+      "ssl": {
+        "title": "SSL",
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "email": {
+        "title": "Email",
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "website": {
+        "title": "Website",
+        "type": [
+          "object",
+          "null"
+        ]
       }
     },
     "additionalProperties": true
   },
   "views": {
     "overview": {
-      "title": "Overview",
+      "title": "Availability",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "registrar",
+          "createdAt",
+          "expiresAt",
+          "daysToExpiry",
+          "nameservers",
+          "source",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "registrar": {
+            "label": "Registrar",
+            "format": "text"
+          },
+          "createdAt": {
+            "label": "Created",
+            "format": "date"
+          },
+          "expiresAt": {
+            "label": "Expires",
+            "format": "date"
+          },
+          "daysToExpiry": {
+            "label": "Days to expiry",
+            "format": "number"
+          },
+          "nameservers": {
+            "label": "Name servers",
+            "format": "array"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "note": {
+            "label": "Note",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "health": {
+      "title": "Health check",
       "transformation": {
         "fields": [
           "domain",
           "health",
-          "criticalCount",
-          "warningCount",
-          "registration.expiresAt",
-          "registration.registrar",
+          "daysToExpiry",
           "ssl.validTo",
           "email.spf.status",
           "email.dmarc.policy",
@@ -83,7 +227,6 @@
           "issues"
         ],
         "flatten": [
-          "registration",
           "ssl",
           "email",
           "website"
@@ -100,21 +243,9 @@
             "label": "Health",
             "format": "text"
           },
-          "criticalCount": {
-            "label": "Critical",
+          "daysToExpiry": {
+            "label": "Days to expiry",
             "format": "number"
-          },
-          "warningCount": {
-            "label": "Warnings",
-            "format": "number"
-          },
-          "registration.expiresAt": {
-            "label": "Domain expires",
-            "format": "date"
-          },
-          "registration.registrar": {
-            "label": "Registrar",
-            "format": "text"
           },
           "ssl.validTo": {
             "label": "SSL expires",
