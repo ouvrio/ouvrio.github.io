@@ -6,7 +6,7 @@ Get fresh job openings **straight from the companies**, not from a job board tha
 - **Or bring your own companies.** Paste career page links, or just names.
 - **Same columns everywhere.** Title, company, locations, remote, salary, department, posting date, apply link.
 - **Never pay twice.** Turn on *Only new jobs* and a daily run returns only what appeared since the last one.
-- **$2 per 1,000 jobs.** No monthly fee. No result, no charge.
+- **$2 per 1,000 jobs.** No monthly fee. Starting a run costs $0.00005, and jobs that do not match cost nothing.
 
 ## What people use it for
 
