@@ -25,14 +25,12 @@ let found = []; const missing = []; const failed = []; const hits = []; let boar
 async function worker() {
     while (next < targets.length) {
         const t = targets[next++]; let hit = false; let error;
-        for (const b of t.tries) {
-            try {
-                const jobs = await readBoard(b);
-                if (!jobs?.length) continue;
-                hit = true; boards++; read += jobs.length; hits.push(`${b.ats}:${b.id} (${jobs.length})`);
-                for (const j of jobs) if (keep(j) && !seen.has(j.jobId)) { if (!input.includeDescription) delete j.description; found.push(j); }
-                break;
-            } catch (e) { error = e.message; }
+        const open = (await Promise.all(t.tries.map((b) => readBoard(b).then((jobs) => ({ b, jobs }), (e) => { error = e.message; })))).filter((x) => x?.jobs?.length);
+        // A bare name can exist on two systems (an old, almost empty board and the real one): keep the fuller one.
+        const best = open.sort((x, y) => y.jobs.length - x.jobs.length)[0];
+        if (best) {
+            hit = true; boards++; read += best.jobs.length; hits.push(`${best.b.ats}:${best.b.id} (${best.jobs.length})`);
+            for (const j of best.jobs) if (keep(j) && !seen.has(j.jobId)) { if (!input.includeDescription) delete j.description; found.push(j); }
         }
         if (!hit) (error ? failed : missing).push(error ? `${t.label} (${error})` : t.label);
         if (boards % 25 === 0) await Actor.setStatusMessage(`${boards} career pages read, ${found.length} matching jobs`);
