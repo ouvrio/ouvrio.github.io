@@ -1,0 +1,79 @@
+{
+  "title": "Company Career Page Jobs: Greenhouse, Lever, Ashby",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Job title contains",
+      "type": "array",
+      "description": "One word or phrase per line, for example: data engineer. A job matches if its title contains at least one of them. Empty = all jobs.",
+      "editor": "stringList",
+      "prefill": [
+        "data engineer"
+      ]
+    },
+    "companies": {
+      "title": "Companies or career page links",
+      "type": "array",
+      "description": "Links such as https://boards.greenhouse.io/stripe or https://jobs.lever.co/spotify, or just company names. Empty = search the built-in list of tech companies.",
+      "editor": "stringList"
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "City, region or country as written in the job ad, for example: Paris, Germany, US. Empty = everywhere.",
+      "editor": "stringList"
+    },
+    "remoteOnly": {
+      "title": "Remote jobs only",
+      "type": "boolean",
+      "description": "Keeps only the jobs marked as remote.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted in the last (days)",
+      "type": "integer",
+      "description": "Empty = any date.",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "onlyNew": {
+      "title": "Only new jobs",
+      "type": "boolean",
+      "description": "Skips jobs already delivered by an earlier run of the same search. Turn it on for scheduled runs, so you never pay twice for the same job.",
+      "default": false
+    },
+    "withSalaryOnly": {
+      "title": "Only jobs with a salary",
+      "type": "boolean",
+      "description": "Keeps only the jobs that publish a pay range.",
+      "default": false
+    },
+    "excludeKeywords": {
+      "title": "Exclude titles containing",
+      "type": "array",
+      "description": "For example: senior, intern, manager.",
+      "editor": "stringList"
+    },
+    "searchDescription": {
+      "title": "Also search keywords in the description",
+      "type": "boolean",
+      "description": "Finds more jobs, but less precise ones.",
+      "default": false
+    },
+    "includeDescription": {
+      "title": "Include the full description",
+      "type": "boolean",
+      "description": "Adds the job ad as plain text. SmartRecruiters does not give it in its list.",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Maximum jobs",
+      "type": "integer",
+      "description": "The newest jobs come first.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 100000
+    }
+  }
+}
