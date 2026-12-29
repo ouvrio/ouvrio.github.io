@@ -48,7 +48,8 @@ const remoteWord = (...s) => /\bremote\b|télétravail|\bwork from home\b/i.test
 const row = (o) => ({ title: null, company: null, department: null, locations: [], country: null, remote: false, workplaceType: null, employmentType: null, salaryMin: null, salaryMax: null, salaryCurrency: null, salaryInterval: null, postedAt: null, updatedAt: null, url: null, applyUrl: null, description: null, ...o });
 const pay = (s) => (s ? { salaryMin: s.min ?? null, salaryMax: s.max ?? null, salaryCurrency: s.currency ?? null, salaryInterval: s.interval ?? null } : {});
 const interval = (s) => /year|annual/i.test(s ?? '') ? 'year' : /hour/i.test(s ?? '') ? 'hour' : /month/i.test(s ?? '') ? 'month' : /week/i.test(s ?? '') ? 'week' : /day/i.test(s ?? '') ? 'day' : null;
-const nice = (id) => decodeURIComponent(id).replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
+const EXACT = { openai: 'OpenAI', elevenlabs: 'ElevenLabs', posthog: 'PostHog', langchain: 'LangChain', llamaindex: 'LlamaIndex', deepl: 'DeepL', uipath: 'UiPath', dnb: 'Dun & Bradstreet', jumpcloud: 'JumpCloud', blablacar: 'BlaBlaCar', matchgroup: 'Match Group', shieldai: 'Shield AI', workos: 'WorkOS', octoenergy: 'Octopus Energy', sonarsource: 'Sonar' };
+const nice = (id) => EXACT[id.toLowerCase()] ?? decodeURIComponent(id).replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
 export const parse = {
     greenhouse: (j, id) => (j.jobs ?? []).map((x) => {
@@ -92,7 +93,7 @@ async function load(ats, id) {
 /** Jobs of one board, null when it does not exist. */
 export async function readBoard({ ats, id }) {
     const j = await load(ats, id);
-    return j && parse[ats](j, id).map((r) => ({ ...r, source: ats }));
+    return j && parse[ats](j, id).map((r) => ({ ...r, location: r.locations.join(' | ') || null, source: ats }));
 }
 export const ALL = Object.keys(parse);
 

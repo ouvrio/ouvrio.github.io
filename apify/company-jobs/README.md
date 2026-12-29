@@ -36,6 +36,7 @@ All openings of three companies:
 {
   "title": "Senior Data Engineer",
   "company": "Example Inc",
+  "location": "Paris, France | Remote - EU",
   "locations": ["Paris, France", "Remote - EU"],
   "remote": true,
   "department": "Data",

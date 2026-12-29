@@ -21,7 +21,7 @@ if (input.onlyNew) {
     log.info(`${seen.size} jobs already delivered for this search will be skipped`);
 }
 
-let found = []; const missing = []; const failed = []; let boards = 0; let read = 0; let next = 0;
+let found = []; const missing = []; const failed = []; const hits = []; let boards = 0; let read = 0; let next = 0;
 async function worker() {
     while (next < targets.length) {
         const t = targets[next++]; let hit = false; let error;
@@ -29,7 +29,7 @@ async function worker() {
             try {
                 const jobs = await readBoard(b);
                 if (!jobs?.length) continue;
-                hit = true; boards++; read += jobs.length;
+                hit = true; boards++; read += jobs.length; hits.push(`${b.ats}:${b.id} (${jobs.length})`);
                 for (const j of jobs) if (keep(j) && !seen.has(j.jobId)) { if (!input.includeDescription) delete j.description; found.push(j); }
                 break;
             } catch (e) { error = e.message; }
@@ -39,8 +39,10 @@ async function worker() {
     }
 }
 await Promise.all(Array.from({ length: Math.min(12, targets.length) }, worker));
-if (missing.length) log.info(`No open job or no public board: ${missing.join(', ')}`);
-if (failed.length) log.warning(`Did not answer: ${failed.join(', ')}`);
+// Long lists are cut into short log lines. Misses of the built-in list do not matter to the user.
+const lines = (title, a) => { for (let i = 0; i < a.length; i += 12) log.info(`${title}: ${a.slice(i, i + 12).join(', ')}`); };
+if (asked.length) { lines('Read', hits); lines('No open job or no public board', missing); }
+lines('Did not answer', failed);
 if (!boards) await Actor.fail('No public job board found. Paste the link of the career page, for example https://boards.greenhouse.io/company or https://jobs.lever.co/company.');
 
 const ids = new Set();
