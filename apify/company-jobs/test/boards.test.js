@@ -34,6 +34,10 @@ test('each feed gives the same columns', () => {
     assert.equal(rows[4].postedAt, '2026-12-01T09:00:00.000Z');
     assert.ok(!JSON.stringify(rows).includes('Jane'));
 });
+test('an Ashby hybrid job is not remote', () => {
+    const r = parse.ashby({ jobs: [{ id: 1, isRemote: true, workplaceType: 'Hybrid' }, { id: 2, workplaceType: 'Remote' }] }, 'x');
+    assert.deepEqual(r.map((x) => x.remote), [false, true]);
+});
 test('filters', () => {
     const r = (title, o = {}) => ({ title, locations: ['Paris, France'], country: 'FR', remote: false, postedAt: '2026-12-28T00:00:00Z', ...o });
     const f = (i, x) => makeFilter(i, Date.parse('2026-12-29T00:00:00Z'))(x);

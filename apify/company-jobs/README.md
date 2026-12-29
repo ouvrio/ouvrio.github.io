@@ -2,7 +2,7 @@
 
 Get fresh job openings **straight from the companies**, not from a job board that copied them. The tool reads the public feeds behind career pages built with **Greenhouse, Lever, Ashby, SmartRecruiters and Recruitee**.
 
-- **Search without a list.** Leave the companies empty and search the built-in list of tech companies by keyword.
+- **Search without a list.** Leave the companies empty and search about 350 tech companies by keyword, from OpenAI and Stripe to Spotify and Bosch.
 - **Or bring your own companies.** Paste career page links, or just names.
 - **Same columns everywhere.** Title, company, locations, remote, salary, department, posting date, apply link.
 - **Never pay twice.** Turn on *Only new jobs* and a daily run returns only what appeared since the last one.
